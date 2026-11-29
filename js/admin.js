@@ -768,7 +768,8 @@ function openOrder(id) {
                     <div class="font-mono text-[11px] text-zinc-600 dark:text-zinc-300">plakat ${zl(i.posterUnitPrice)}${i.frameOption !== 'none' ? ` + rama ${zl(i.frameAddonPrice)}` : ''} = ${zl(i.posterUnitPrice + i.frameAddonPrice)}/szt. · <b>${zl(i.lineTotal)}</b></div>
                     ${i.customDesign ? `
                         <div class="mt-2 p-2.5 rounded-lg bg-violet-500/[0.06] font-mono text-[10.5px] space-y-1">
-                            <div>Okładka: ${i.customDesign.customImageUrl ? '<b>własny plik klienta</b> (osadzony)' : 'preset ' + esc(i.customDesign.coverType)} · ${i.customDesign.explicit ? 'Parental Advisory' : 'Clean'}</div>
+                            <div>Okładka: ${i.customDesign.spotifyUrl ? '<b>import ze Spotify</b>' : i.customDesign.customImageUrl ? '<b>własny plik klienta</b> (osadzony)' : 'preset ' + esc(i.customDesign.coverType)} · ${i.customDesign.explicit ? 'Parental Advisory' : 'Clean'}</div>
+                            ${i.customDesign.spotifyUrl && /^https:\/\/open\.spotify\.com\//.test(i.customDesign.spotifyUrl) ? `<div>Źródło: <a href="${esc(i.customDesign.spotifyUrl)}" target="_blank" rel="noopener noreferrer" class="underline">${esc(i.customDesign.spotifyUrl.replace('https://', ''))} ↗</a></div>` : ''}
                             <div>Wydanie: ${esc(i.customDesign.releaseDate)} · ${esc(i.customDesign.duration)}</div>
                             <div class="flex items-center gap-1">Paleta: ${i.customDesign.palette.map(c => `<span class="w-3.5 h-3.5 rounded-sm ring-1 ring-black/10" style="background:${esc(c)}" title="${esc(c)}"></span>`).join('')}</div>
                             <div>Tracklista (${i.customDesign.tracklist.length}): <span class="text-zinc-500">${esc(i.customDesign.tracklist.slice(0, 6).join(' · '))}${i.customDesign.tracklist.length > 6 ? ' …' : ''}</span></div>

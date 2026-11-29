@@ -39,6 +39,7 @@ Przy pierwszym uruchomieniu baza zasila się danymi startowymi: 8 plakatów, 6 k
 ├── admin.html        # Panel administratora (layout + nawigacja)
 ├── js/
 │   ├── poster.js     # Generator plakatów SVG (wspólny dla sklepu i panelu)
+│   ├── spotify.js    # Import okładki i tytułu z linku Spotify (oEmbed) + paleta z okładki
 │   ├── db.src.js     # Źródło warstwy danych (Store, seed, cennik, eksport/import)
 │   ├── db.js         # Wygenerowany plik: db.src.js + osadzony schema.sql
 │   └── admin.js      # Logika panelu admina
@@ -56,7 +57,7 @@ Przy pierwszym uruchomieniu baza zasila się danymi startowymi: 8 plakatów, 6 k
 
 - **Katalog** z filtrami kategorii i wyszukiwarką; na każdej karcie wybór formatu i oprawy z rozbiciem ceny „plakat X zł + rama Y zł”.
 - **Quick View** z pełną tracklistą i podglądem ramy na żywo.
-- **Kreator własnego plakatu** — upload okładki lub preset, tracklista, paleta 4 kolorów, format i oprawa; konfiguracja trafia do zamówienia jako osobna pozycja do druku.
+- **Kreator własnego plakatu** — import z linku Spotify (okładka, tytuł albumu i automatyczna paleta 4 kolorów z okładki), upload własnej okładki lub preset, tracklista, paleta 4 kolorów, format i oprawa; konfiguracja trafia do zamówienia jako osobna pozycja do druku.
 - **Koszyk** zapamiętywany w przeglądarce; ceny zawsze liczone z aktualnego cennika.
 - **Checkout** — dopasowanie klienta po e-mailu (utworzenie lub aktualizacja rekordu), Paczkomat InPost lub kurier, kody rabatowe, ekran potwierdzenia z numerem `TRK-RRRR-NNNN`.
 - **Konto klienta (logowanie demo po e-mailu)** — „Moje zamówienia” z paskiem postępu realizacji i ponownym zamówieniem (re-order), zapisane adresy i paczkomaty, edycja danych.
@@ -112,9 +113,10 @@ Testy działają w przeglądarce, bez Node i bez instalowania zależności:
 - lokalnie: uruchom `serve.ps1` i otwórz <http://localhost:8080/tests/index.html>
 - na GitHub Pages: `https://<login>.github.io/<repo>/tests/index.html`
 
-Zestaw obejmuje 84 testy:
+Zestaw obejmuje 100 testów:
 
 - **jednostkowe** (`tests/unit.test.js`): dane startowe, cennik (plakat + rama jako dodatek, tryb stały i zależny od formatu), rabaty i darmowa dostawa, składanie zamówień i dopasowanie klienta po e-mailu, statusy i historia, LTV, eksport/import z walidacją, CSV, `seed.sql`, zgodność osadzonego schematu z `schema.sql`, escapowanie w generatorze plakatów;
+- **import ze Spotify** (`tests/spotify.test.js`): rozpoznawanie linków, paleta z okładki, obsługa błędów oraz import w kreatorze aż po zamówienie i panel admina — z podstawionym `fetch`, bez połączenia ze Spotify;
 - **E2E** (`tests/e2e.test.js`): sklep i panel ładowane w ukrytych ramkach — katalog i wybór oprawy, Quick View, kreator, koszyk, checkout (paczkomat i kurier), konto klienta, re-order, śledzenie zamówienia, wszystkie zakładki panelu, zmiana statusów, list przewozowy, cennik, edytor produktu, CRM, import i reset bazy.
 
 Przed testami runner zapisuje dane z `localStorage` i przywraca je po zakończeniu, więc testy nie nadpisują Twojej bazy. Wynik jest też dostępny programowo w `window.__TEST_RESULTS__`.
@@ -122,3 +124,7 @@ Przed testami runner zapisuje dane z `localStorage` i przywraca je po zakończen
 ## Technologie
 
 HTML + vanilla JavaScript, [Tailwind CSS](https://tailwindcss.com) (CDN), fonty Space Grotesk, Plus Jakarta Sans i JetBrains Mono (Google Fonts). Brak zależności npm.
+
+## Import ze Spotify — ograniczenia
+
+Strona działa bez serwera, dlatego korzysta wyłącznie z publicznego endpointu oEmbed Spotify, który zwraca **okładkę i tytuł**. Artysty, listy utworów, daty wydania i czasu trwania Spotify nie udostępnia bez klucza API (wymaga to serwera, np. Cloudflare Worker z Spotify Web API) — klient uzupełnia te pola ręcznie. Okładka zapisywana jest w zamówieniu jako obraz JPEG, a w panelu admina widać link do źródłowego albumu.

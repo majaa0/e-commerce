@@ -364,6 +364,24 @@
                 <!-- PRAWA KOLUMNA: Panel sterowania kreatora -->
                 <div class="lg:col-span-7 bg-white dark:bg-studio-card rounded-3xl border border-gallery-border dark:border-studio-border p-6 sm:p-8 space-y-6 shadow-sm">
                     
+                    <!-- Szybki start: import okładki i tytułu z linku Spotify -->
+                    <div class="p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06]">
+                        <label for="spotify-url" class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2.5">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M7 9.5c3.5-1 7-.7 10 1M7.8 12.8c2.8-.8 5.6-.5 8 .8M8.6 15.9c2.2-.6 4.3-.4 6.2.6"/></svg>
+                            Szybki start: link do albumu ze Spotify
+                        </label>
+                        <form id="spotify-form" class="flex flex-col sm:flex-row gap-2">
+                            <input type="url" id="spotify-url" autocomplete="off" inputmode="url" placeholder="https://open.spotify.com/album/…"
+                                class="flex-1 min-w-0 px-4 py-2.5 rounded-xl bg-white dark:bg-studio-bg border border-gallery-border dark:border-studio-border font-mono text-xs focus:outline-none focus:border-emerald-500">
+                            <button type="submit" id="spotify-btn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-bold transition-colors disabled:opacity-50 disabled:cursor-wait">
+                                Importuj okładkę
+                            </button>
+                        </form>
+                        <p id="spotify-status" class="mt-2 font-mono text-[11px] text-zinc-500 leading-relaxed">
+                            Pobierzemy okładkę i tytuł albumu oraz dobierzemy paletę 4 kolorów z okładki. Artystę i utwory wpiszesz poniżej.
+                        </p>
+                    </div>
+
                     <!-- Krok 1: Okładka (Własne zdjęcie lub Preset) -->
                     <div>
                         <label class="block font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">
@@ -888,6 +906,7 @@
     <!-- Wspólne moduły: generator plakatów + relacyjny Store w localStorage -->
     <script src="js/poster.js"></script>
     <script src="js/db.js"></script>
+    <script src="js/spotify.js"></script>
     <script>
         /* =================================================================
            SKLEP — logika klienta oparta o TRK_DB
@@ -1114,6 +1133,7 @@
             palette: ['#71717A', '#18181B', '#15803D', '#1D4ED8'],
             coverType: 'riott',
             customImageUrl: null,
+            spotifyUrl: null,
             graffitiTag: 'CUSTOM // TRACKLIST',
             size: '50x70',
             frame: 'none'
@@ -1149,6 +1169,7 @@
                         c.height = Math.round(img.height * scale);
                         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
                         customState.customImageUrl = c.toDataURL('image/jpeg', 0.82);
+                        customState.spotifyUrl = null;
                         $('custom-upload-status').classList.remove('hidden');
                         renderCustomPreview();
                         showToast('Wgrano okładkę do podglądu na żywo');
@@ -1169,6 +1190,7 @@
             };
             const [cover, palette] = presets[type] || presets.vinyl;
             customState.customImageUrl = null;
+            customState.spotifyUrl = null;
             customState.coverType = cover;
             customState.palette = palette.slice();
             $('custom-upload-status').classList.add('hidden');
@@ -1178,6 +1200,7 @@
 
         function clearCustomUpload() {
             customState.customImageUrl = null;
+            customState.spotifyUrl = null;
             $('custom-cover-upload').value = '';
             $('custom-upload-status').classList.add('hidden');
             renderCustomPreview();
@@ -1202,6 +1225,47 @@
                 </button>`).join('');
             $('custom-frame-buttons').innerHTML = frameOptionsListHTML(customState.size, customState.frame, 'setCustomFrame');
         }
+
+        /** Import ze Spotify: okładka + tytuł (oEmbed) i paleta wyliczona z okładki. */
+        async function importFromSpotify(link) {
+            const status = $('spotify-status'), btn = $('spotify-btn');
+            const setStatus = (msg, tone = 'muted') => {
+                status.className = `mt-2 font-mono text-[11px] leading-relaxed ${{ muted: 'text-zinc-500', ok: 'text-emerald-700 dark:text-emerald-400', err: 'text-rose-600 dark:text-rose-400' }[tone]}`;
+                status.textContent = msg;
+            };
+            btn.disabled = true;
+            setStatus('Pobieram dane albumu ze Spotify…');
+            try {
+                const r = await SpotifyImport.importFromLink(link);
+                customState.title = r.title.toUpperCase().slice(0, 26);
+                customState.spotifyUrl = r.sourceUrl;
+                customState.customImageUrl = r.coverDataUrl || r.coverUrl || customState.customImageUrl;
+                if (r.palette) customState.palette = r.palette;
+                $('custom-title').value = customState.title;
+                ['custom-c1', 'custom-c2', 'custom-c3', 'custom-c4'].forEach((id, i) => { $(id).value = customState.palette[i]; });
+                if (customState.customImageUrl) $('custom-upload-status').classList.remove('hidden');
+                // Domyślna (przykładowa) tracklista nie pasuje do importowanego albumu — czyścimy ją
+                const tracksEl = $('custom-tracks');
+                if (tracksEl.value === tracksEl.defaultValue) {
+                    tracksEl.value = '';
+                    customState.tracklist = [];
+                }
+                tracksEl.placeholder = '01. Pierwszy utwór\n02. Drugi utwór\n…';
+                renderCustomPreview();
+                setStatus(`✓ Zaimportowano „${r.title}”${r.palette ? ' — okładka i paleta kolorów' : ' — okładka'}. Uzupełnij artystę i listę utworów.`, 'ok');
+                showToast(`Zaimportowano okładkę „${r.title}”`);
+                $('custom-artist').focus();
+                $('custom-artist').select();
+            } catch (e) {
+                setStatus(e.message || 'Import nie powiódł się.', 'err');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+        $('spotify-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            importFromSpotify($('spotify-url').value);
+        });
 
         function customDesignSnapshot() {
             const { size, frame, ...design } = customState;
