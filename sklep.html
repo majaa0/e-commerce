@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRACKLIST // STUDIO — Plakaty Albumowe & Kultura Muzyczna</title>
+    
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        studio: {
+                            bg: '#0D0D0F',
+                            card: '#151518',
+                            elevated: '#1D1D22',
+                            border: '#27272D',
+                        },
+                        gallery: {
+                            bg: '#F6F5F2',
+                            card: '#FFFFFF',
+                            elevated: '#ECEAE4',
+                            border: '#DFDDD6',
+                        }
+                    },
+                    boxShadow: {
+                        'poster-light': '0 22px 40px -12px rgba(0, 0, 0, 0.22), 0 8px 16px -6px rgba(0, 0, 0, 0.12)',
+                        'poster-dark': '0 26px 50px -12px rgba(0, 0, 0, 0.85), 0 10px 24px -8px rgba(0, 0, 0, 0.65)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtelna siatka techniczna w tle */
+        .bg-tech-grid-dark {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        .bg-tech-grid-light {
+            background-image: linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        /* Tekstura papieru muzealnego na plakatach */
+        .paper-texture {
+            background-color: #EAE8E3;
+            background-image: radial-gradient(rgba(0,0,0,0.045) 1px, transparent 0);
+            background-size: 4px 4px;
+        }
+        /* Ukrycie paska przewijania dla pasków filtrów na mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    <style type="text/tailwindcss">
+        @layer components {
+            .co-input {
+                @apply w-full px-4 py-2.5 rounded-xl bg-gallery-bg dark:bg-studio-bg border border-gallery-border dark:border-studio-border text-sm focus:outline-none focus:border-emerald-500;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gallery-bg text-zinc-900 dark:bg-studio-bg dark:text-zinc-100 font-sans antialiased transition-colors duration-300 selection:bg-emerald-500 selection:text-zinc-950">
+
+    <!-- ==================== 1. STICKY HEADER ==================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-gallery-bg/85 dark:bg-studio-bg/85 border-b border-gallery-border dark:border-studio-border transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 sm:h-20 gap-4">
+                
+                <!-- Logo z ikoną fali dźwiękowej / kodu Spotify -->
+                <a href="#" class="flex items-center gap-3 group shrink-0 focus:outline-none">
+                    <div class="w-9 h-9 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-zinc-100 dark:text-zinc-950 flex items-center justify-center gap-[2px] px-1.5 transition-transform duration-300 group-hover:scale-105">
+                        <span class="w-[2px] h-2 bg-current rounded-full"></span>
+                        <span class="w-[2px] h-4 bg-current rounded-full"></span>
+                        <span class="w-[2px] h-6 bg-emerald-500 rounded-full"></span>
+                        <span class="w-[2px] h-3.5 bg-current rounded-full"></span>
+                        <span class="w-[2px] h-5 bg-current rounded-full"></span>
+                        <span class="w-[2px] h-2.5 bg-current rounded-full"></span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-base sm:text-lg tracking-tight leading-none">
+                            TRACKLIST <span class="text-emerald-500 font-mono font-normal">//</span> STUDIO
+                        </span>
+                        <span class="font-mono text-[10px] tracking-[0.22em] text-zinc-500 dark:text-zinc-400 uppercase mt-0.5">
+                            Album Print Lab
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Nawigacja Desktop -->
+                <nav class="hidden lg:flex items-center gap-5 xl:gap-7 whitespace-nowrap text-sm font-medium text-zinc-600 dark:text-zinc-300">
+                    <a href="#kolekcja" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Kolekcja</a>
+                    <a href="#kreator" class="inline-flex items-center gap-1.5 hover:text-zinc-950 dark:hover:text-white transition-colors">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Kreator Własnego Plakatu
+                    </a>
+                    <a href="#jak-drukujemy" class="hidden 2xl:inline hover:text-zinc-950 dark:hover:text-white transition-colors">Jak drukujemy</a>
+                    <a href="#opinie" class="hidden xl:inline hover:text-zinc-950 dark:hover:text-white transition-colors">Opinie</a>
+                    <a href="#sledzenie" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Śledź zamówienie</a>
+                </nav>
+
+                <!-- Wyszukiwarka + Przełącznik motywu + Koszyk -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Wyszukiwarka po artyście/albumie -->
+                    <div class="relative hidden sm:block w-40 xl:w-52">
+                        <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="text" id="search-input" placeholder="Szukaj albumu, rapera..." 
+                            class="w-full pl-9 pr-3 py-2 rounded-full text-xs bg-gallery-elevated dark:bg-studio-card border border-gallery-border dark:border-studio-border text-zinc-900 dark:text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition-colors">
+                    </div>
+
+                    <!-- Konto klienta -->
+                    <button id="account-open-btn" onclick="openAccount()" aria-label="Moje konto" title="Konto klienta / Moje zamówienia"
+                        class="flex items-center gap-2 p-2.5 md:px-3.5 rounded-full bg-gallery-elevated dark:bg-studio-card border border-gallery-border dark:border-studio-border text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors text-xs font-semibold">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        <span id="account-btn-label" class="hidden md:inline max-w-[110px] truncate">Zaloguj</span>
+                        <span id="account-btn-dot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    </button>
+
+                    <!-- Przełącznik Dark / Light Mode -->
+                    <button id="theme-toggle" aria-label="Przełącz tryb Studio Dark / Gallery Light" title="Przełącz motyw (Studio Dark / Gallery Light)"
+                        class="p-2.5 rounded-full bg-gallery-elevated dark:bg-studio-card border border-gallery-border dark:border-studio-border text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+                        <!-- Słońce (widoczne w Dark Mode) -->
+                        <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                        <!-- Księżyc (widoczny w Light Mode) -->
+                        <svg class="w-4 h-4 block dark:hidden text-zinc-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Koszyk -->
+                    <button id="cart-open-btn" aria-label="Otwórz koszyk"
+                        class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-semibold hover:opacity-90 transition-all shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <span class="hidden md:inline">Koszyk</span>
+                        <span id="cart-badge" class="font-mono inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold rounded-full bg-emerald-500 text-zinc-950">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Menu mobilne -->
+                    <button id="mobile-menu-btn" aria-label="Menu" class="lg:hidden p-2 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-gallery-elevated dark:hover:bg-studio-card">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rozwijane menu mobilne + wyszukiwarka mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-gallery-border dark:border-studio-border bg-gallery-bg dark:bg-studio-bg px-4 pt-3 pb-5 space-y-3">
+            <div class="relative sm:hidden">
+                <input type="text" id="search-input-mobile" placeholder="Szukaj albumu lub artysty..." 
+                    class="w-full px-4 py-2.5 rounded-xl text-sm bg-gallery-elevated dark:bg-studio-card border border-gallery-border dark:border-studio-border focus:outline-none focus:border-emerald-500">
+            </div>
+            <a href="#kolekcja" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-gallery-elevated dark:hover:bg-studio-card">Kolekcja Albumów</a>
+            <a href="#kreator" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:bg-gallery-elevated dark:hover:bg-studio-card">Kreator Własnego Plakatu</a>
+            <a href="#jak-drukujemy" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-gallery-elevated dark:hover:bg-studio-card">Jak drukujemy</a>
+            <a href="#opinie" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-gallery-elevated dark:hover:bg-studio-card">Opinie klientów</a>
+            <a href="#sledzenie" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl text-sm font-medium hover:bg-gallery-elevated dark:hover:bg-studio-card">Śledź zamówienie</a>
+            <button type="button" onclick="closeMobileMenu(); openAccount()" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-medium hover:bg-gallery-elevated dark:hover:bg-studio-card">Moje konto &amp; zamówienia</button>
+        </div>
+    </header>
+
+    <!-- ==================== 2. SEKCJA HERO ==================== -->
+    <section class="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-24 border-b border-gallery-border dark:border-studio-border bg-tech-grid-light dark:bg-tech-grid-dark">
+        <!-- Subtelna poświata studyjna -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[620px] h-[340px] bg-emerald-500/10 dark:bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Lewa kolumna: Hasło przewodnie i CTA -->
+                <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gallery-elevated dark:bg-studio-card border border-gallery-border dark:border-studio-border font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        EDYCJA 2026 // ARCHIVAL ALBUM PRINTS
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl xl:text-[56px] font-bold tracking-tight leading-[1.06]">
+                        Twoje ulubione albumy. <span class="text-zinc-400 dark:text-zinc-500">Zamknięte w kadrze.</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-lg mx-auto lg:mx-0">
+                        Minimalistyczne plakaty muzyczne z pełną tracklistą, skanowalnym kodem Spotify, datą premiery i paletą barw okładki. Drukowane na matowym papierze muzealnym 250 g/m².
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#kolekcja" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-semibold text-sm hover:scale-[1.02] transition-transform text-center">
+                            Przeglądaj katalog
+                        </a>
+                        <a href="#kreator" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-semibold text-sm hover:bg-emerald-500/25 transition-colors text-center">
+                            Stwórz własny plakat albumu
+                        </a>
+                    </div>
+
+                    <!-- Metadane techniczne -->
+                    <div class="pt-6 border-t border-gallery-border dark:border-studio-border grid grid-cols-3 gap-4 font-mono text-xs">
+                        <div>
+                            <span class="block text-base font-bold text-zinc-900 dark:text-white">250 g/m²</span>
+                            <span class="text-zinc-500 text-[11px]">Papier archiwalny</span>
+                        </div>
+                        <div>
+                            <span class="block text-base font-bold text-zinc-900 dark:text-white">12-KOLOR</span>
+                            <span class="text-zinc-500 text-[11px]">Druk pigmentowy</span>
+                        </div>
+                        <div>
+                            <span class="block text-base font-bold text-zinc-900 dark:text-white">24–48H</span>
+                            <span class="text-zinc-500 text-[11px]">Wysyłka z Polski</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prawa kolumna: Interaktywna ekspozycja 3 plakatów albumowych -->
+                <div class="lg:col-span-7">
+                    <div class="relative rounded-3xl bg-gallery-elevated/80 dark:bg-studio-card/90 border border-gallery-border dark:border-studio-border p-5 sm:p-8 lg:p-10">
+                        <div class="flex items-center justify-between mb-5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                            <span>GALERIA ŚCIENNA // KLIKNIJ PLAKAT ABY KONFIGUROWAĆ</span>
+                            <span class="hidden sm:inline">FORMAT: 50×70 CM</span>
+                        </div>
+
+                        <div class="grid grid-cols-12 gap-3 sm:gap-5 items-center">
+                            <!-- Lewy plakat: Taco Hemingway -->
+                            <div onclick="openQuickView(2)" class="col-span-3 sm:col-span-3 cursor-pointer transform transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02]">
+                                <div class="p-1.5 sm:p-2 bg-zinc-900 rounded-[2px] shadow-poster-light dark:shadow-poster-dark">
+                                    <div id="hero-poster-left" class="w-full overflow-hidden"></div>
+                                </div>
+                            </div>
+
+                            <!-- Centralny wyróżniony plakat: RIOTT - OTSOCHODZI, LOHLEQ -->
+                            <div onclick="openQuickView(1)" class="col-span-6 sm:col-span-6 cursor-pointer transform transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] z-10">
+                                <div class="p-2 sm:p-3 bg-zinc-950 border border-zinc-800 rounded-[2px] shadow-poster-light dark:shadow-poster-dark">
+                                    <div id="hero-poster-center" class="w-full overflow-hidden"></div>
+                                </div>
+                            </div>
+
+                            <!-- Prawy plakat: Frank Ocean - BLONDE -->
+                            <div onclick="openQuickView(3)" class="col-span-3 sm:col-span-3 cursor-pointer transform transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02]">
+                                <div class="p-1.5 sm:p-2 bg-[#b8926a] rounded-[2px] shadow-poster-light dark:shadow-poster-dark">
+                                    <div id="hero-poster-right" class="w-full overflow-hidden"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. KATALOG PLAKATÓW MUZYCZNYCH ==================== -->
+    <section id="kolekcja" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Nagłówek + Filtry kategorii -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="font-mono text-xs uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400">
+                    01 // KATALOG WYDAWNICTW
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-1.5">
+                    Kultowe Albumy na Ścianę
+                </h2>
+            </div>
+
+            <!-- Przyciski kategorii -->
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Generowane z store_settings.categories -->
+            </div>
+        </div>
+
+        <!-- Pasek szybkiego przymierzania ram dla całego katalogu -->
+        <div class="mb-8 p-4 rounded-2xl bg-gallery-elevated/70 dark:bg-studio-card border border-gallery-border dark:border-studio-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5 text-xs text-zinc-600 dark:text-zinc-300">
+                <span class="font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold">LIVE PREVIEW</span>
+                <span>Cena dotyczy <strong class="font-semibold text-zinc-900 dark:text-zinc-100">samego plakatu</strong> — czarną lub białą ramę dodasz jako płatny dodatek.</span>
+            </div>
+            <div class="flex items-center gap-2.5 self-end sm:self-auto">
+                <span class="font-mono text-[11px] text-zinc-500">Podgląd ramy dla wszystkich:</span>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="applyGlobalFrame('none')" title="Bez ramy" class="w-6 h-6 rounded-full border border-dashed border-zinc-400 flex items-center justify-center text-[10px] hover:scale-110 transition-transform">✕</button>
+                    <button onclick="applyGlobalFrame('black')" title="Czarne aluminium" class="w-6 h-6 rounded-full bg-zinc-950 border border-zinc-600 hover:scale-110 transition-transform"></button>
+                    <button onclick="applyGlobalFrame('white')" title="Biały mat" class="w-6 h-6 rounded-full bg-white border border-zinc-300 hover:scale-110 transition-transform"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Siatka plakatów -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
+            <!-- Karty generowane dynamicznie przez JS -->
+        </div>
+
+        <!-- Komunikat braku wyników wyszukiwania -->
+        <div id="empty-search-state" class="hidden py-16 text-center space-y-3">
+            <p class="font-display text-xl font-semibold">Nie znaleziono takiego albumu w katalogu</p>
+            <p class="text-sm text-zinc-500">Możesz zaprojektować ten album samodzielnie w naszym kreatorze poniżej!</p>
+            <a href="#kreator" class="inline-block mt-2 px-5 py-2.5 rounded-full bg-emerald-500 text-zinc-950 text-xs font-bold">
+                Przejdź do Kreatora Własnego Plakatu →
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== 4. INTERAKTYWNY KREATOR WŁASNEGO PLAKATU ALBUMU ==================== -->
+    <section id="kreator" class="py-20 sm:py-28 border-y border-gallery-border dark:border-studio-border bg-gallery-elevated/60 dark:bg-studio-card/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-2xl mb-12">
+                <span class="font-mono text-xs uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400">
+                    02 // CUSTOM ALBUM POSTER STUDIO
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-1.5">
+                    Stwórz Własny Plakat Albumu
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-2">
+                    Masz ulubioną płytę, EP-kę albo własną playlistę? Wgraj zdjęcie okładki, wpisz tracklistę, dobierz 4 kolory palety i zamów plakat — sam lub z czarną / białą ramą. Twoja konfiguracja trafia do zamówienia jako dedykowana pozycja do druku.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- LEWA KOLUMNA: Podgląd plakatu na żywo -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28">
+                    <div class="rounded-3xl bg-zinc-200/70 dark:bg-studio-bg border border-gallery-border dark:border-studio-border p-6 sm:p-10 flex flex-col items-center justify-center">
+                        <div class="w-full flex items-center justify-between mb-4 font-mono text-[11px] text-zinc-500">
+                            <span>PODGLĄD NA ŻYWO (1:1)</span>
+                            <span id="custom-preview-badge">50×70 CM • SAM PLAKAT</span>
+                        </div>
+
+                        <!-- Rama i plakat -->
+                        <div id="custom-frame-box" class="w-full max-w-[330px] p-2.5 sm:p-3 bg-zinc-950 border border-zinc-800 rounded-[2px] shadow-poster-light dark:shadow-poster-dark transition-all duration-300">
+                            <div id="custom-poster-canvas" class="w-full">
+                                <!-- Renderowane przez JS -->
+                            </div>
+                        </div>
+
+                        <p class="mt-4 font-mono text-[11px] text-zinc-500 text-center">
+                            Druk pigmentowy na matowym papierze 250 g/m²
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PRAWA KOLUMNA: Panel sterowania kreatora -->
+                <div class="lg:col-span-7 bg-white dark:bg-studio-card rounded-3xl border border-gallery-border dark:border-studio-border p-6 sm:p-8 space-y-6 shadow-sm">
+                    
+                    <!-- Krok 1: Okładka (Własne zdjęcie lub Preset) -->
+                    <div>
+                        <label class="block font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">
+                            1. Grafika okładki (Wgraj plik lub wybierz styl)
+                        </label>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-semibold hover:opacity-90 transition-opacity">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                </svg>
+                                Wgraj własną okładkę (JPG/PNG)
+                                <input type="file" id="custom-cover-upload" accept="image/*" class="hidden">
+                            </label>
+
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="setCustomPreset('street')" class="px-3 py-2 rounded-xl text-xs font-medium bg-gallery-elevated dark:bg-studio-elevated border border-gallery-border dark:border-studio-border hover:border-emerald-500">Preset: B&amp;W Street</button>
+                                <button type="button" onclick="setCustomPreset('neon')" class="px-3 py-2 rounded-xl text-xs font-medium bg-gallery-elevated dark:bg-studio-elevated border border-gallery-border dark:border-studio-border hover:border-emerald-500">Preset: Night Neon</button>
+                                <button type="button" onclick="setCustomPreset('vinyl')" class="px-3 py-2 rounded-xl text-xs font-medium bg-gallery-elevated dark:bg-studio-elevated border border-gallery-border dark:border-studio-border hover:border-emerald-500">Preset: Chrome</button>
+                            </div>
+                        </div>
+                        <div id="custom-upload-status" class="hidden mt-2 text-xs text-emerald-600 dark:text-emerald-400 font-mono flex items-center gap-2">
+                            <span>✓ Wgrano własną grafikę okładki</span>
+                            <button type="button" onclick="clearCustomUpload()" class="underline text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200">Przywróć preset</button>
+                        </div>
+                    </div>
+
+                    <!-- Krok 2: Tytuł, Artysta, Tag Graffiti -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">Tytuł albumu *</label>
+                            <input type="text" id="custom-title" value="MŁODY WILK" maxlength="26" 
+                                class="w-full px-4 py-2.5 rounded-xl bg-gallery-bg dark:bg-studio-bg border border-gallery-border dark:border-studio-border text-sm font-semibold focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">Artysta / Ksywka *</label>
+                            <input type="text" id="custom-artist" value="TWOJA KSYWKA, GOŚCIE" maxlength="32" 
+                                class="w-full px-4 py-2.5 rounded-xl bg-gallery-bg dark:bg-studio-bg border border-gallery-border dark:border-studio-border text-sm font-semibold focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <!-- Krok 3: Data premiery, Czas trwania, Tag boczny -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">Data wydania</label>
+                            <input type="text" id="custom-date" value="November 29, 2026" maxlength="24" 
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-gallery-bg dark:bg-studio-bg border border-gallery-border dark:border-studio-border font-mono text-xs focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">Czas trwania</label>
+                            <input type="text" id="custom-length" value="42m 18s" maxlength="14" 
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-gallery-bg dark:bg-studio-bg border border-gallery-border dark:border-studio-border font-mono text-xs focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">Naklejka Parental</label>
+                            <select id="custom-explicit" class="w-full px-3.5 py-2.5 rounded-xl bg-gallery-bg dark:bg-studio-bg border border-gallery-border dark:border-studio-border text-xs font-medium focus:outline-none focus:border-emerald-500">
+                                <option value="true">Tak (Explicit Content)</option>
+                                <option value="false">Nie (Clean)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Krok 4: Tracklista -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                                Tracklista (każdy utwór w nowej linii, max 16)
+                            </label>
+                            <span class="font-mono text-[11px] text-zinc-400">Automatyczny podział na 2 kolumny</span>
+                        </div>
+                        <textarea id="custom-tracks" rows="5" class="w-full px-4 py-3 rounded-xl bg-gallery-bg dark:bg-studio-bg border border-gallery-border dark:border-studio-border font-mono text-xs leading-relaxed focus:outline-none focus:border-emerald-500">01. INTRO (NOCNY LOT)
+02. ŚWIATŁA MIASTA
+03. BETON I CHROM
+04. BEZ SNU
+05. 808 HEARTBEAT
+06. ZIMNA KREW
+07. DALEKO OD DOMU
+08. OUTRO // 2026</textarea>
+                    </div>
+
+                    <!-- Krok 5: Paleta 4 kolorów okładki -->
+                    <div>
+                        <label class="block font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+                            Paleta 4 kolorów na dole plakatu
+                        </label>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <label class="flex items-center gap-2 text-xs font-mono">
+                                <input type="color" id="custom-c1" value="#71717A" class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent">
+                                <span>Kolor 1</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-xs font-mono">
+                                <input type="color" id="custom-c2" value="#18181B" class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent">
+                                <span>Kolor 2</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-xs font-mono">
+                                <input type="color" id="custom-c3" value="#15803D" class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent">
+                                <span>Kolor 3</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-xs font-mono">
+                                <input type="color" id="custom-c4" value="#1D4ED8" class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent">
+                                <span>Kolor 4</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Krok 6: Format i Rama (płatny dodatek) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-gallery-border dark:border-studio-border">
+                        <div>
+                            <label class="block font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">6. Format plakatu</label>
+                            <div id="custom-size-buttons" class="grid grid-cols-3 gap-2">
+                                <!-- Generowane przez JS -->
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">7. Oprawa — dodatek opcjonalny</label>
+                            <div id="custom-frame-buttons" class="grid grid-cols-1 gap-1.5">
+                                <!-- Generowane przez JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rozbicie ceny -->
+                    <div id="custom-price-breakdown" class="rounded-2xl bg-gallery-bg dark:bg-studio-bg border border-gallery-border dark:border-studio-border p-4"></div>
+
+                    <!-- Przycisk dodania własnego plakatu do koszyka -->
+                    <div class="pt-1 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="block font-mono text-[11px] text-zinc-500 uppercase">Cena spersonalizowanego druku</span>
+                            <span id="custom-total-price" class="font-display text-2xl font-bold">— zł</span>
+                        </div>
+                        <button type="button" onclick="addCustomPosterToCart()" 
+                            class="w-full sm:w-auto px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            Dodaj własny plakat do koszyka
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. JAK DRUKUJEMY (SPECYFIKACJA) ==================== -->
+    <section id="jak-drukujemy" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+                <span class="font-mono text-xs uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400">
+                    03 // SPECYFIKACJA TECHNICZNA
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-1.5">
+                    Jakość Muzealna. Zero Kompromisów.
+                </h2>
+            </div>
+            <p class="font-mono text-xs text-zinc-500">PRODUKCJA NA ZAMÓWIENIE // GDAŃSK, PL</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-7 rounded-2xl bg-white dark:bg-studio-card border border-gallery-border dark:border-studio-border">
+                <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-bold">SPEC // 01</span>
+                <h3 class="font-display text-xl font-bold mt-2 mb-2">Papier Archiwalny 250 g/m²</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    Gruby, bezkwasowy papier o głębokim macie. Brak refleksów świetlnych gwarantuje idealną czytelność nawet najmniejszej czcionki na trackliście.
+                </p>
+            </div>
+
+            <div class="p-7 rounded-2xl bg-white dark:bg-studio-card border border-gallery-border dark:border-studio-border">
+                <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-bold">SPEC // 02</span>
+                <h3 class="font-display text-xl font-bold mt-2 mb-2">Druk Pigmentowy 12-Kolorowy</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    Głębokie czernie w wydaniach B&amp;W oraz nasycone kolory okładek. Odporność na promieniowanie UV gwarantuje brak blaknięcia przez dziesięciolecia.
+                </p>
+            </div>
+
+            <div class="p-7 rounded-2xl bg-white dark:bg-studio-card border border-gallery-border dark:border-studio-border">
+                <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-bold">SPEC // 03</span>
+                <h3 class="font-display text-xl font-bold mt-2 mb-2">Pancerne Pakowanie &amp; Plexi</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    Plakaty bez ramy wysyłamy w grubościennych tubach tekturowych. Oprawione egzemplarze wyposażamy w lekką, nietłukącą szybę akrylową klasy galeryjnej.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. OPINIE KLIENTÓW ==================== -->
+    <section id="opinie" class="py-16 border-t border-gallery-border dark:border-studio-border bg-gallery-elevated/40 dark:bg-studio-card/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-white dark:bg-studio-card border border-gallery-border dark:border-studio-border space-y-3">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-emerald-500">★★★★★</span>
+                        <span class="text-zinc-400">ZWERYFIKOWANY ZAKUP</span>
+                    </div>
+                    <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                        „Plakat RIOTT w czarnej aluminiowej ramie 50×70 wygląda obłędnie nad biurkiem. Detale rastra i ostrość tracklisty są na poziomie profesjonalnej poligrafii.”
+                    </p>
+                    <div class="font-mono text-xs text-zinc-500">— Kacper W., Warszawa</div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white dark:bg-studio-card border border-gallery-border dark:border-studio-border space-y-3">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-emerald-500">★★★★★</span>
+                        <span class="text-zinc-400">ZWERYFIKOWANY ZAKUP</span>
+                    </div>
+                    <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                        „Zrobiłam w kreatorze plakat ulubionego albumu chłopaka na urodziny. Wgrałam okładkę, wpisałam całą tracklistę i przyszło zapakowane jak dzieło sztuki.”
+                    </p>
+                    <div class="font-mono text-xs text-zinc-500">— Maja K., Kraków</div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white dark:bg-studio-card border border-gallery-border dark:border-studio-border space-y-3">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-emerald-500">★★★★★</span>
+                        <span class="text-zinc-400">ZWERYFIKOWANY ZAKUP</span>
+                    </div>
+                    <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                        „Kupiłem zestaw BLONDE + IGOR + GKMC. Kod Spotify na dole naprawdę działa po zeskanowaniu telefonem! Świetny prezent dla każdego fana muzyki.”
+                    </p>
+                    <div class="font-mono text-xs text-zinc-500">— Dawid M., Wrocław</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. ŚLEDŹ ZAMÓWIENIE (GOŚĆ) ==================== -->
+    <section id="sledzenie" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5">
+                <span class="font-mono text-xs uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400">
+                    04 // ORDER TRACKING
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mt-1.5">Śledź zamówienie</h2>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+                    Zamawiałeś jako gość? Wpisz numer zamówienia (np. <span class="font-mono">TRK-2026-0042</span>) i adres e-mail podany przy zakupie — pokażemy etap realizacji: od plotera, przez pakowanie, po list przewozowy.
+                </p>
+                <form id="track-form" class="mt-6 space-y-3">
+                    <input id="track-number" required placeholder="Numer zamówienia, np. TRK-2026-0042" autocomplete="off"
+                        class="w-full px-4 py-3 rounded-xl bg-white dark:bg-studio-card border border-gallery-border dark:border-studio-border font-mono text-sm uppercase focus:outline-none focus:border-emerald-500">
+                    <input id="track-email" type="email" required placeholder="Adres e-mail z zamówienia"
+                        class="w-full px-4 py-3 rounded-xl bg-white dark:bg-studio-card border border-gallery-border dark:border-studio-border text-sm focus:outline-none focus:border-emerald-500">
+                    <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-semibold text-sm hover:opacity-90 transition-opacity">
+                        Sprawdź status
+                    </button>
+                    <p class="font-mono text-[11px] text-zinc-500">Demo: <button type="button" onclick="fillTrackDemo()" class="underline hover:text-emerald-500">wypełnij przykładowymi danymi</button></p>
+                </form>
+            </div>
+            <div class="lg:col-span-7">
+                <div id="track-result" class="rounded-3xl border border-dashed border-gallery-border dark:border-studio-border p-8 sm:p-10 text-center text-sm text-zinc-500 min-h-[240px] flex items-center justify-center">
+                    Tutaj pojawi się oś czasu Twojego zamówienia.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STOPKA ==================== -->
+    <footer class="border-t border-gallery-border dark:border-studio-border py-10 text-xs text-zinc-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-display font-bold text-sm text-zinc-900 dark:text-zinc-100">
+                TRACKLIST <span class="text-emerald-500 font-mono">//</span> STUDIO
+            </div>
+            <div class="font-mono">
+                KOD RABATOWY NA PIERWSZE ZAMÓWIENIE: <span class="text-zinc-900 dark:text-zinc-200 font-bold">DROP15</span> (-15%)
+            </div>
+            <div class="flex items-center gap-4">
+                <span>&copy; 2026 TRACKLIST // STUDIO</span>
+                <a href="admin.html" class="font-mono px-2.5 py-1 rounded-full border border-gallery-border dark:border-studio-border hover:border-emerald-500 hover:text-emerald-500 transition-colors">Panel admina →</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL QUICK VIEW (POWIĘKSZENIE + DETALE TRACKLISTY) ==================== -->
+    <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+        <div onclick="closeQuickView()" class="fixed inset-0 bg-black/75 backdrop-blur-sm"></div>
+        
+        <div class="relative z-10 w-full max-w-4xl bg-white dark:bg-studio-card rounded-3xl border border-gallery-border dark:border-studio-border shadow-2xl overflow-hidden max-h-[92vh] flex flex-col md:flex-row">
+            <button onclick="closeQuickView()" aria-label="Zamknij" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-zinc-200/80 dark:bg-studio-elevated flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:scale-105 transition-transform">
+                ✕
+            </button>
+
+            <!-- Lewa strona: Duży podgląd plakatu w wybranej ramie -->
+            <div class="w-full md:w-1/2 bg-gallery-elevated dark:bg-studio-bg p-6 sm:p-10 flex items-center justify-center overflow-y-auto">
+                <div id="qv-frame-wrapper" class="w-64 sm:w-72 transition-all duration-300">
+                    <div id="qv-artwork" class="w-full"></div>
+                </div>
+            </div>
+
+            <!-- Prawa strona: Konfigurator i pełna tracklista -->
+            <div class="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto space-y-5">
+                <div>
+                    <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                        <span id="qv-category">Kategoria</span>
+                        <span>//</span>
+                        <span id="qv-release">Data wydania</span>
+                    </div>
+                    <h3 id="qv-title" class="font-display text-2xl sm:text-3xl font-bold mt-1">Tytuł Albumu</h3>
+                    <p id="qv-artist" class="font-mono text-xs text-zinc-500 dark:text-zinc-400 uppercase mt-0.5">ARTYSTA</p>
+                    <p id="qv-price" class="font-display text-2xl font-bold mt-3">129 zł</p>
+                    <p class="font-mono text-[11px] text-zinc-500">Cena za sam plakat w wybranym formacie + opcjonalna rama</p>
+
+                    <!-- Wybór formatu -->
+                    <div class="mt-5">
+                        <label class="block font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2">1. Format plakatu</label>
+                        <div id="qv-sizes" class="grid grid-cols-3 gap-2"></div>
+                    </div>
+
+                    <!-- Wybór ramy -->
+                    <div class="mt-5">
+                        <label class="block font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2">
+                            2. Oprawa — dodatek (<span id="qv-frame-name" class="text-zinc-900 dark:text-zinc-100 font-semibold">Sam plakat</span>)
+                        </label>
+                        <div id="qv-frames" class="grid grid-cols-1 gap-1.5"></div>
+                        <div id="qv-breakdown" class="mt-3"></div>
+                    </div>
+
+                    <!-- Pełna tracklista -->
+                    <div class="mt-5 pt-4 border-t border-gallery-border dark:border-studio-border">
+                        <span class="block font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-2">Tracklista na plakacie:</span>
+                        <div id="qv-tracklist" class="grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-600 dark:text-zinc-300 max-h-32 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <button id="qv-add-btn" class="w-full py-4 px-6 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-bold text-sm hover:opacity-90 transition-opacity">
+                    Dodaj do koszyka
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. WYSUWANY KOSZYK (SLIDE-OVER CART) ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 bg-black/70 backdrop-blur-xs transition-opacity opacity-0"></div>
+        
+        <div id="cart-panel" class="fixed inset-y-0 right-0 w-full max-w-md bg-white dark:bg-studio-card shadow-2xl border-l border-gallery-border dark:border-studio-border flex flex-col transform translate-x-full transition-transform duration-300 ease-out">
+            
+            <!-- Nagłówek -->
+            <div class="px-6 py-5 border-b border-gallery-border dark:border-studio-border flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <h2 class="font-display text-xl font-bold">Twój koszyk</h2>
+                    <span id="drawer-count" class="font-mono text-xs px-2 py-0.5 rounded-full bg-gallery-elevated dark:bg-studio-elevated">0 szt.</span>
+                </div>
+                <button onclick="closeCart()" aria-label="Zamknij koszyk" class="p-2 rounded-full text-zinc-500 hover:bg-gallery-elevated dark:hover:bg-studio-elevated">✕</button>
+            </div>
+
+            <!-- Pasek darmowej dostawy od 250 zł -->
+            <div class="px-6 py-3.5 bg-gallery-elevated/70 dark:bg-studio-bg border-b border-gallery-border dark:border-studio-border">
+                <p id="free-shipping-text" class="text-xs text-zinc-600 dark:text-zinc-300 mb-2">
+                    Brakuje Ci <strong class="font-semibold">250 zł</strong> do darmowej dostawy.
+                </p>
+                <div class="w-full h-1.5 bg-zinc-300 dark:bg-zinc-800 rounded-full overflow-hidden">
+                    <div id="free-shipping-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- WIDOK 1: Lista plakatów w koszyku -->
+            <div id="cart-items-view" class="flex-1 overflow-y-auto px-6 py-4 space-y-3.5"></div>
+
+            <!-- WIDOK 2: Formularz zamówienia (dane klienta, dostawa, płatność) -->
+            <div id="checkout-form-view" class="hidden flex-1 overflow-y-auto px-6 py-5 space-y-4">
+                <button type="button" onclick="showCartView()" class="font-mono text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
+                    ← Wróć do koszyka
+                </button>
+                <h3 class="font-display text-xl font-bold">Dostawa i płatność</h3>
+
+                <!-- Status konta: zalogowany / gość -->
+                <div id="checkout-account-banner"></div>
+
+                <form id="order-form" class="space-y-4 text-sm" novalidate>
+                    <fieldset class="space-y-2.5">
+                        <legend class="font-mono text-[11px] uppercase text-zinc-500 mb-1.5">1. Dane zamawiającego</legend>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <input type="text" id="co-first" required autocomplete="given-name" placeholder="Imię *" class="co-input">
+                            <input type="text" id="co-last" required autocomplete="family-name" placeholder="Nazwisko *" class="co-input">
+                        </div>
+                        <input type="email" id="co-email" required autocomplete="email" placeholder="Adres e-mail *" class="co-input">
+                        <p id="co-email-hint" class="hidden font-mono text-[11px] text-emerald-600 dark:text-emerald-400"></p>
+                        <input type="tel" id="co-phone" required autocomplete="tel" placeholder="Telefon (dla kuriera / InPost) *" class="co-input">
+                    </fieldset>
+
+                    <fieldset>
+                        <legend class="font-mono text-[11px] uppercase text-zinc-500 mb-1.5">2. Sposób dostawy</legend>
+                        <div id="co-shipping-methods" class="grid grid-cols-2 gap-2.5"></div>
+                    </fieldset>
+
+                    <!-- Zapisane adresy z konta -->
+                    <div id="co-saved-addresses" class="hidden">
+                        <span class="block font-mono text-[11px] uppercase text-zinc-500 mb-1.5">Zapisane na koncie</span>
+                        <div id="co-saved-list" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <div id="paczkomat-field">
+                        <label for="paczkomat-input" class="block font-mono text-[11px] uppercase text-zinc-500 mb-1">Kod Paczkomatu InPost *</label>
+                        <input type="text" id="paczkomat-input" placeholder="np. WAW128M" class="co-input font-mono uppercase">
+                    </div>
+
+                    <div id="kurier-field" class="hidden space-y-2.5">
+                        <input type="text" id="kurier-street" autocomplete="street-address" placeholder="Ulica, numer domu / mieszkania *" class="co-input">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <input type="text" id="kurier-zip" autocomplete="postal-code" placeholder="Kod pocztowy *" class="co-input font-mono">
+                            <input type="text" id="kurier-city" autocomplete="address-level2" placeholder="Miasto *" class="co-input">
+                        </div>
+                    </div>
+
+                    <label class="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+                        <input type="checkbox" id="co-save-address" checked class="accent-emerald-500">
+                        Zapisz ten adres na moim koncie
+                    </label>
+
+                    <fieldset>
+                        <legend class="font-mono text-[11px] uppercase text-zinc-500 mb-1.5">3. Płatność</legend>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer p-3 rounded-xl border border-gallery-border dark:border-studio-border bg-gallery-bg dark:bg-studio-bg flex items-start gap-2 text-xs font-medium has-[:checked]:border-emerald-500">
+                                <input type="radio" name="payment_method" value="online" checked class="accent-emerald-500 mt-0.5">
+                                <span>BLIK / szybki przelew<span class="block font-mono text-[10px] text-zinc-500 font-normal">opłacone od razu (demo)</span></span>
+                            </label>
+                            <label class="cursor-pointer p-3 rounded-xl border border-gallery-border dark:border-studio-border bg-gallery-bg dark:bg-studio-bg flex items-start gap-2 text-xs font-medium has-[:checked]:border-emerald-500">
+                                <input type="radio" name="payment_method" value="transfer" class="accent-emerald-500 mt-0.5">
+                                <span>Przelew tradycyjny<span class="block font-mono text-[10px] text-zinc-500 font-normal">status: oczekuje</span></span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div>
+                        <label for="promo-code-input" class="block font-mono text-[11px] uppercase text-zinc-500 mb-1">Kod rabatowy</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="promo-code-input" placeholder="np. DROP15" class="co-input flex-1 font-mono uppercase !py-2">
+                            <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-gallery-elevated dark:bg-studio-elevated text-xs font-semibold hover:opacity-90">Aktywuj</button>
+                        </div>
+                        <p id="promo-msg" class="text-xs mt-1 hidden"></p>
+                    </div>
+
+                    <label class="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+                        <input type="checkbox" id="co-marketing" class="accent-emerald-500 mt-0.5">
+                        Chcę dostawać info o nowych dropach plakatów (zgoda marketingowa, opcjonalna)
+                    </label>
+
+                    <p id="co-error" class="hidden text-xs text-rose-500 font-mono"></p>
+                </form>
+            </div>
+
+            <!-- WIDOK 3: Potwierdzenie złożenia zamówienia -->
+            <div id="order-success-view" class="hidden flex-1 overflow-y-auto px-6 py-8 flex-col items-center space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+                <h3 class="font-display text-2xl font-bold text-center">Zamówienie przyjęte do druku!</h3>
+                <p id="order-success-text" class="text-sm text-zinc-500 dark:text-zinc-400 max-w-xs mx-auto leading-relaxed text-center">
+                    Twoje plakaty trafią na ploter pigmentowy w naszej pracowni.
+                </p>
+                <div class="px-4 py-2.5 rounded-xl bg-gallery-elevated dark:bg-studio-bg font-mono text-xs text-center">
+                    NR ZAMÓWIENIA: <span id="order-number" class="font-bold text-emerald-500">—</span>
+                </div>
+                <div id="order-summary" class="w-full text-left text-xs font-mono space-y-2.5 p-4 rounded-2xl bg-gallery-bg dark:bg-studio-bg border border-gallery-border dark:border-studio-border"></div>
+                <div class="flex flex-wrap justify-center gap-2 pt-1">
+                    <button onclick="resetAfterOrder(); openAccount('orders')" class="px-5 py-3 rounded-full border border-gallery-border dark:border-studio-border text-xs font-bold hover:border-emerald-500">
+                        Moje zamówienia
+                    </button>
+                    <button onclick="resetAfterOrder()" class="px-6 py-3 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-bold">
+                        Wróć do sklepu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stopka koszyka -->
+            <div id="cart-footer" class="p-6 border-t border-gallery-border dark:border-studio-border bg-gallery-bg dark:bg-studio-bg space-y-4">
+                <div class="space-y-1.5 text-xs font-mono">
+                    <div class="flex justify-between text-zinc-500">
+                        <span>Plakaty</span>
+                        <span id="cart-posters">0 zł</span>
+                    </div>
+                    <div id="cart-frames-row" class="hidden justify-between text-zinc-500">
+                        <span>Dopłaty za ramy</span>
+                        <span id="cart-frames">0 zł</span>
+                    </div>
+                    <div id="cart-discount-row" class="hidden justify-between text-emerald-500 font-semibold">
+                        <span id="cart-discount-label">Rabat</span>
+                        <span id="cart-discount">-0 zł</span>
+                    </div>
+                    <div class="flex justify-between text-zinc-500">
+                        <span id="cart-shipping-label">Dostawa</span>
+                        <span id="cart-shipping">0 zł</span>
+                    </div>
+                    <div class="flex justify-between text-base font-sans font-bold text-zinc-900 dark:text-white pt-2 border-t border-gallery-border dark:border-studio-border">
+                        <span>Do zapłaty</span>
+                        <span id="cart-total">0 zł</span>
+                    </div>
+                </div>
+
+                <button id="proceed-checkout-btn" onclick="showCheckoutView()" class="w-full py-4 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-bold text-sm hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed">
+                    Przejdź do kasy
+                </button>
+
+                <button id="submit-order-btn" type="submit" form="order-form" class="hidden w-full py-4 rounded-full bg-emerald-500 text-zinc-950 font-bold text-sm hover:bg-emerald-400 transition-colors">
+                    Zamawiam i płacę
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 8. KONTO KLIENTA (SZYBKIE LOGOWANIE DEMO) ==================== -->
+    <div id="account-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeAccount()" class="fixed inset-0 bg-black/70 backdrop-blur-xs"></div>
+        <div class="fixed inset-y-0 right-0 w-full max-w-lg bg-white dark:bg-studio-card shadow-2xl border-l border-gallery-border dark:border-studio-border flex flex-col">
+            <div class="px-6 py-5 border-b border-gallery-border dark:border-studio-border flex items-center justify-between">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400">Konto klienta</span>
+                    <h2 id="account-title" class="font-display text-xl font-bold leading-tight">Zaloguj się</h2>
+                </div>
+                <button onclick="closeAccount()" aria-label="Zamknij konto" class="p-2 rounded-full text-zinc-500 hover:bg-gallery-elevated dark:hover:bg-studio-elevated">✕</button>
+            </div>
+            <div id="account-tabs" class="hidden px-6 pt-4 flex gap-1.5"></div>
+            <div id="account-body" class="flex-1 overflow-y-auto px-6 py-5"></div>
+        </div>
+    </div>
+
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="px-5 py-3 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-semibold shadow-2xl flex items-center gap-2.5 border border-zinc-700 dark:border-zinc-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="toast-message">Dodano do koszyka</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <!-- Wspólne moduły: generator plakatów + relacyjny Store w localStorage -->
+    <script src="js/poster.js"></script>
+    <script src="js/db.js"></script>
+    <script>
+        /* =================================================================
+           SKLEP — logika klienta oparta o TRK_DB
+           ================================================================= */
+
+        // ---------- 0. NARZĘDZIA ----------
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const zl = (n) => `${Math.round(n)} zł`;
+        const fmtDate = (iso) => new Date(iso).toLocaleDateString('pl-PL', { day: '2-digit', month: 'short', year: 'numeric' });
+        const fmtDateTime = (iso) => new Date(iso).toLocaleString('pl-PL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        const store = {
+            get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+            set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* tryb prywatny */ } },
+            del(k) { try { localStorage.removeItem(k); } catch (e) { } }
+        };
+        const CART_KEY = 'trk_cart_v2';
+        const SESSION_KEY = 'trk_session';
+        const THEME_KEY = 'trk_theme';
+
+        // ---------- 1. MOTYW (wspólny ze stroną admina) ----------
+        if (store.get(THEME_KEY, 'dark') === 'light') document.documentElement.classList.remove('dark');
+        $('theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            store.set(THEME_KEY, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        const mobileMenu = $('mobile-menu');
+        $('mobile-menu-btn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        function closeMobileMenu() { mobileMenu.classList.add('hidden'); }
+
+        // ---------- 2. WIDOKI NA BAZĘ (cennik i katalog) ----------
+        const settings = () => TRK_DB.settings;
+        const sizeById = (id) => settings().sizes.find(s => s.id === id) || settings().sizes[0];
+        const activeProducts = () => TRK_DB.all('products').filter(p => p.isActive);
+        const productById = (id) => TRK_DB.get('products', id);
+        const categoryLabel = (id) => (settings().categories.find(c => c.id === id) || {}).label || id;
+
+        /** Opcje oprawy dla danego formatu: bez ramy (0 zł) + płatne dodatki. */
+        function frameOptions(sizeId) {
+            const F = settings().frames;
+            const opts = [{ id: 'none', label: 'Sam plakat (bez ramy)', short: 'Bez ramy', price: 0 }];
+            ['black', 'white'].forEach(id => {
+                if (F[id] && F[id].active !== false) {
+                    opts.push({ id, label: `+ ${F[id].label}`, short: id === 'black' ? 'Czarna' : 'Biała', price: TRK_DB.frameAddon(id, sizeId) });
+                }
+            });
+            return opts;
+        }
+        const frameOpt = (frameId, sizeId) => frameOptions(sizeId).find(f => f.id === frameId) || frameOptions(sizeId)[0];
+        const frameName = (id) => id === 'none' ? 'Sam plakat' : id === 'black' ? 'Czarna rama' : 'Biała rama';
+
+        function priceBreakdownHTML(q, sizeId, frameId, { compact = false } = {}) {
+            const size = sizeById(sizeId);
+            const hasFrame = frameId !== 'none';
+            if (compact) {
+                return `<p class="font-mono text-[10.5px] text-zinc-500 leading-snug">plakat ${size.label.replace(' cm', '')} <b class="text-zinc-800 dark:text-zinc-200">${zl(q.posterUnitPrice)}</b>${hasFrame ? ` + rama <b class="text-zinc-800 dark:text-zinc-200">${zl(q.frameAddonPrice)}</b>` : ' · bez ramy'}</p>`;
+            }
+            return `
+                <div class="space-y-1 font-mono text-[11px]">
+                    <div class="flex justify-between text-zinc-600 dark:text-zinc-300"><span>Plakat ${esc(size.label)}</span><span>${zl(q.posterUnitPrice)}</span></div>
+                    <div class="flex justify-between ${hasFrame ? 'text-zinc-600 dark:text-zinc-300' : 'text-zinc-400'}"><span>${hasFrame ? '+ ' + frameName(frameId) + ' (dodatek)' : 'Oprawa: bez ramy'}</span><span>${hasFrame ? '+' + zl(q.frameAddonPrice) : '0 zł'}</span></div>
+                    <div class="flex justify-between pt-1.5 mt-1 border-t border-gallery-border dark:border-studio-border font-bold text-zinc-900 dark:text-white text-xs"><span>Razem / szt.</span><span>${zl(q.unitPrice)}</span></div>
+                </div>`;
+        }
+
+        /** Lista opcji oprawy (karta / Quick View / kreator). */
+        function frameOptionsListHTML(sizeId, selected, onPick) {
+            return frameOptions(sizeId).map(f => {
+                const on = selected === f.id;
+                return `
+                <button type="button" onclick="${onPick}('${f.id}')" aria-pressed="${on}"
+                    class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border text-left text-xs transition-all ${on
+                        ? 'border-emerald-500 bg-emerald-500/10 text-zinc-900 dark:text-white'
+                        : 'border-gallery-border dark:border-studio-border text-zinc-600 dark:text-zinc-300 hover:border-zinc-400'}">
+                    <span class="w-4 h-4 rounded-full border shrink-0 ${FRAME_STYLES[f.id].swatch}"></span>
+                    <span class="flex-1 font-medium">${f.id === 'none' ? 'Sam plakat (bez ramy)' : esc(f.label)}</span>
+                    <span class="font-mono text-[11px] ${f.price ? 'font-semibold' : 'text-zinc-400'}">${f.price ? '+' + zl(f.price) : '0 zł'}</span>
+                    <span class="w-3.5 h-3.5 rounded-full border-2 shrink-0 ${on ? 'border-emerald-500 bg-emerald-500 shadow-[inset_0_0_0_2px_white] dark:shadow-[inset_0_0_0_2px_#151518]' : 'border-zinc-300 dark:border-zinc-600'}"></span>
+                </button>`;
+            }).join('');
+        }
+
+        // ---------- 3. STAN SKLEPU ----------
+        let activeCategory = 'all';
+        let searchQuery = '';
+        const cardSelections = {};
+        const selFor = (pid) => (cardSelections[pid] = cardSelections[pid] || { size: '50x70', frame: 'none' });
+
+        /** Koszyk przechowuje wyłącznie konfigurację — ceny liczone na żywo z cennika w bazie. */
+        let cart = store.get(CART_KEY, []);
+        let discountCode = '';
+        let shippingMethod = 'paczkomat';
+        let sessionCustomerId = store.get(SESSION_KEY, null);
+        const saveCart = () => store.set(CART_KEY, cart);
+        const sessionCustomer = () => (sessionCustomerId ? TRK_DB.get('customers', sessionCustomerId) : null);
+
+        // Wyszukiwarka
+        ['search-input', 'search-input-mobile'].forEach(id => $(id).addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            renderProducts();
+        }));
+
+        // ---------- 4. HERO + KATEGORIE + KATALOG ----------
+        function renderHeroPosters() {
+            const list = activeProducts();
+            const pick = (id, i) => productById(id) && productById(id).isActive ? productById(id) : list[i] || list[0];
+            [['hero-poster-center', 1, 0], ['hero-poster-left', 2, 1], ['hero-poster-right', 3, 2]].forEach(([el, id, i]) => {
+                const p = pick(id, i);
+                $(el).innerHTML = p ? posterFromProduct(p) : '';
+                $(el).parentElement.parentElement.onclick = p ? () => openQuickView(p.id) : null;
+            });
+        }
+
+        function renderCategories() {
+            const cats = [{ id: 'all', label: 'Wszystkie' }, ...settings().categories.filter(c => activeProducts().some(p => p.category === c.id))];
+            if (!cats.some(c => c.id === activeCategory)) activeCategory = 'all';
+            $('category-filters').innerHTML = cats.map(c => `
+                <button onclick="setCategory('${c.id}')" class="shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all ${activeCategory === c.id
+                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950'
+                    : 'bg-gallery-elevated text-zinc-700 hover:bg-zinc-200 dark:bg-studio-card dark:text-zinc-300 dark:hover:bg-studio-elevated border border-gallery-border dark:border-studio-border'}">
+                    ${esc(c.label)}
+                </button>`).join('');
+        }
+        function setCategory(id) { activeCategory = id; renderCategories(); renderProducts(); }
+
+        function renderProducts() {
+            const grid = $('products-grid');
+            const filtered = activeProducts().filter(p => {
+                const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+                const matchesSearch = !searchQuery || p.title.toLowerCase().includes(searchQuery) || p.artist.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+            $('empty-search-state').classList.toggle('hidden', filtered.length > 0);
+            if (!filtered.length) { grid.innerHTML = ''; return; }
+
+            grid.innerHTML = filtered.map(p => {
+                const sel = selFor(p.id);
+                const q = TRK_DB.quote(p.basePrice, sel.size, sel.frame);
+                const fromPrice = TRK_DB.quote(p.basePrice, settings().sizes[0].id, 'none').unitPrice;
+                return `
+                <article class="group flex flex-col justify-between bg-white dark:bg-studio-card rounded-2xl border border-gallery-border dark:border-studio-border p-4 transition-all duration-300 hover:border-zinc-400 dark:hover:border-zinc-600">
+                    <div>
+                        <div class="relative aspect-[3/4] w-full rounded-xl bg-gallery-elevated/80 dark:bg-studio-bg p-5 flex items-center justify-center overflow-hidden mb-4">
+                            ${p.badge ? `<span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-emerald-500 text-zinc-950 font-mono text-[10px] font-bold uppercase tracking-wider">${esc(p.badge)}</span>` : ''}
+                            <button onclick="openQuickView(${p.id})" aria-label="Powiększ plakat" title="Zbliżenie i tracklista"
+                                class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 dark:bg-studio-elevated/90 text-zinc-900 dark:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all shadow-md hover:scale-105">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+                            </button>
+                            <div onclick="openQuickView(${p.id})" class="cursor-pointer w-[76%] transition-all duration-300 transform group-hover:scale-[1.03] shadow-poster-light dark:shadow-poster-dark ${FRAME_STYLES[sel.frame].frameClass}">
+                                ${posterFromProduct(p)}
+                            </div>
+                        </div>
+
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">${esc(categoryLabel(p.category))}</span>
+                                <h3 class="font-display text-base font-bold leading-snug truncate mt-0.5">
+                                    <button onclick="openQuickView(${p.id})" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-left">${esc(p.title)}</button>
+                                </h3>
+                                <p class="font-mono text-[11px] text-zinc-500 truncate">${esc(p.artist)}</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="block font-display text-base font-bold">${zl(q.unitPrice)}</span>
+                                <span class="block font-mono text-[10px] text-zinc-400">plakat od ${zl(fromPrice)}</span>
+                            </div>
+                        </div>
+
+                        <!-- Format -->
+                        <div class="mt-3.5 grid grid-cols-3 gap-1.5">
+                            ${settings().sizes.map(s => `
+                                <button onclick="updateCardSelection(${p.id}, 'size', '${s.id}')"
+                                    class="py-1.5 px-1 rounded-lg font-mono text-[11px] font-semibold border transition-all ${sel.size === s.id
+                                        ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
+                                        : 'border-gallery-border dark:border-studio-border text-zinc-600 dark:text-zinc-400 hover:border-zinc-400'}">
+                                    ${esc(s.label.replace(' cm', ''))}
+                                </button>`).join('')}
+                        </div>
+
+                        <!-- Oprawa: domyślnie bez ramy + 2 płatne dodatki -->
+                        <div class="mt-2 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Oprawa">
+                            ${frameOptions(sel.size).map(f => `
+                                <button onclick="updateCardSelection(${p.id}, 'frame', '${f.id}')" role="radio" aria-checked="${sel.frame === f.id}" title="${esc(f.label)}"
+                                    class="flex flex-col items-center gap-1 py-1.5 rounded-lg border transition-all ${sel.frame === f.id
+                                        ? 'border-emerald-500 bg-emerald-500/10'
+                                        : 'border-gallery-border dark:border-studio-border hover:border-zinc-400'}">
+                                    <span class="flex items-center gap-1 text-[10.5px] font-semibold ${sel.frame === f.id ? 'text-zinc-900 dark:text-white' : 'text-zinc-600 dark:text-zinc-400'}">
+                                        <span class="w-3 h-3 rounded-full border ${FRAME_STYLES[f.id].swatch}"></span>${f.short}
+                                    </span>
+                                    <span class="font-mono text-[10px] ${f.price ? 'text-zinc-700 dark:text-zinc-300' : 'text-zinc-400'}">${f.price ? '+' + zl(f.price) : '0 zł'}</span>
+                                </button>`).join('')}
+                        </div>
+                        <div class="mt-2">${priceBreakdownHTML(q, sel.size, sel.frame, { compact: true })}</div>
+                    </div>
+
+                    <button onclick="addToCartFromCard(${p.id})"
+                        class="mt-3.5 w-full py-3 px-4 rounded-xl bg-gallery-elevated hover:bg-zinc-900 text-zinc-900 hover:text-white dark:bg-studio-elevated dark:hover:bg-emerald-500 dark:text-zinc-100 dark:hover:text-zinc-950 text-xs font-bold tracking-wide transition-colors">
+                        Dodaj do koszyka • ${zl(q.unitPrice)}
+                    </button>
+                </article>`;
+            }).join('');
+        }
+
+        function updateCardSelection(productId, type, value) {
+            selFor(productId)[type] = value;
+            renderProducts();
+        }
+
+        function applyGlobalFrame(frameId) {
+            activeProducts().forEach(p => { selFor(p.id).frame = frameId; });
+            renderProducts();
+            showToast(`Podgląd oprawy: ${frameName(frameId)}`);
+        }
+
+        // ---------- 5. KREATOR WŁASNEGO PLAKATU ----------
+        const customState = {
+            title: 'MŁODY WILK',
+            artist: 'TWOJA KSYWKA, GOŚCIE',
+            releaseDate: 'November 29, 2026',
+            duration: '42m 18s',
+            explicit: true,
+            tracklist: ['01. INTRO (NOCNY LOT)', '02. ŚWIATŁA MIASTA', '03. BETON I CHROM', '04. BEZ SNU',
+                '05. 808 HEARTBEAT', '06. ZIMNA KREW', '07. DALEKO OD DOMU', '08. OUTRO // 2026'],
+            palette: ['#71717A', '#18181B', '#15803D', '#1D4ED8'],
+            coverType: 'riott',
+            customImageUrl: null,
+            graffitiTag: 'CUSTOM // TRACKLIST',
+            size: '50x70',
+            frame: 'none'
+        };
+
+        function initCustomCreator() {
+            const bind = (id, key, fallback, ev = 'input') => $(id).addEventListener(ev, e => { customState[key] = e.target.value || fallback; renderCustomPreview(); });
+            bind('custom-title', 'title', 'TYTUŁ ALBUMU');
+            bind('custom-artist', 'artist', 'ARTYSTA');
+            bind('custom-date', 'releaseDate', '2026');
+            bind('custom-length', 'duration', '40m 00s');
+            $('custom-explicit').addEventListener('change', e => { customState.explicit = e.target.value === 'true'; renderCustomPreview(); });
+            $('custom-tracks').addEventListener('input', e => {
+                customState.tracklist = e.target.value.split('\n').map(l => l.trim()).filter(Boolean);
+                renderCustomPreview();
+            });
+            ['custom-c1', 'custom-c2', 'custom-c3', 'custom-c4'].forEach((id, idx) => $(id).addEventListener('input', e => {
+                customState.palette[idx] = e.target.value;
+                renderCustomPreview();
+            }));
+
+            // Okładka: zmniejszamy do ~700 px JPEG, aby zmieścić projekt w localStorage
+            $('custom-cover-upload').addEventListener('change', e => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, 700 / Math.max(img.width, img.height));
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(img.width * scale);
+                        c.height = Math.round(img.height * scale);
+                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                        customState.customImageUrl = c.toDataURL('image/jpeg', 0.82);
+                        $('custom-upload-status').classList.remove('hidden');
+                        renderCustomPreview();
+                        showToast('Wgrano okładkę do podglądu na żywo');
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+            renderCustomOptions();
+            renderCustomPreview();
+        }
+
+        function setCustomPreset(type) {
+            const presets = {
+                street: ['riott', ['#71717A', '#18181B', '#15803D', '#1D4ED8']],
+                neon: ['astro', ['#140F24', '#F59E0B', '#A855F7', '#EF4444']],
+                vinyl: ['utopia', ['#121215', '#E4E4E7', '#71717A', '#10B981']]
+            };
+            const [cover, palette] = presets[type] || presets.vinyl;
+            customState.customImageUrl = null;
+            customState.coverType = cover;
+            customState.palette = palette.slice();
+            $('custom-upload-status').classList.add('hidden');
+            ['custom-c1', 'custom-c2', 'custom-c3', 'custom-c4'].forEach((id, i) => { $(id).value = customState.palette[i]; });
+            renderCustomPreview();
+        }
+
+        function clearCustomUpload() {
+            customState.customImageUrl = null;
+            $('custom-cover-upload').value = '';
+            $('custom-upload-status').classList.add('hidden');
+            renderCustomPreview();
+        }
+
+        function setCustomOption(key, val) {
+            customState[key] = val;
+            renderCustomOptions();
+            renderCustomPreview();
+        }
+        const setCustomFrame = (id) => setCustomOption('frame', id);
+
+        function renderCustomOptions() {
+            const base = settings().customPosterBasePrice;
+            $('custom-size-buttons').innerHTML = settings().sizes.map(s => `
+                <button type="button" onclick="setCustomOption('size', '${s.id}')"
+                    class="py-2 px-2 rounded-xl border font-mono text-xs font-semibold transition-all ${customState.size === s.id
+                        ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
+                        : 'border-gallery-border dark:border-studio-border text-zinc-600 dark:text-zinc-400'}">
+                    <div>${esc(s.label.replace(' cm', ''))}</div>
+                    <div class="text-[10px] font-normal opacity-75">${zl(base + s.addon)}</div>
+                </button>`).join('');
+            $('custom-frame-buttons').innerHTML = frameOptionsListHTML(customState.size, customState.frame, 'setCustomFrame');
+        }
+
+        function customDesignSnapshot() {
+            const { size, frame, ...design } = customState;
+            return JSON.parse(JSON.stringify(design));
+        }
+
+        function renderCustomPreview() {
+            const q = TRK_DB.quote(settings().customPosterBasePrice, customState.size, customState.frame);
+            $('custom-frame-box').className = `w-full max-w-[330px] rounded-[2px] shadow-poster-light dark:shadow-poster-dark transition-all duration-300 ${FRAME_STYLES[customState.frame].frameClass}`;
+            $('custom-poster-canvas').innerHTML = posterFromDesign(customState);
+            $('custom-preview-badge').textContent = `${sizeById(customState.size).label.toUpperCase()} • ${frameName(customState.frame).toUpperCase()}`;
+            $('custom-total-price').textContent = zl(q.unitPrice);
+            $('custom-price-breakdown').innerHTML = priceBreakdownHTML(q, customState.size, customState.frame);
+        }
+
+        function addCustomPosterToCart() {
+            cart.push({ key: `custom-${Date.now()}`, productId: null, customDesign: customDesignSnapshot(), size: customState.size, frameOption: customState.frame, qty: 1 });
+            updateCartUI();
+            showToast(`Dodano własny plakat „${customState.title}” do koszyka`);
+            openCart();
+        }
+
+        // ---------- 6. QUICK VIEW ----------
+        let qvProductId = null, qvSelectedSize = '50x70', qvSelectedFrame = 'none';
+
+        function openQuickView(productId) {
+            const p = productById(productId);
+            if (!p || !p.isActive) return;
+            qvProductId = productId;
+            qvSelectedSize = selFor(productId).size;
+            qvSelectedFrame = selFor(productId).frame;
+            $('qv-category').textContent = categoryLabel(p.category);
+            $('qv-release').textContent = p.releaseDate;
+            $('qv-title').textContent = p.title;
+            $('qv-artist').textContent = `${p.artist} • ${p.duration}`;
+            $('qv-artwork').innerHTML = posterFromProduct(p);
+            $('qv-tracklist').innerHTML = p.tracklist.map(t => `<div class="truncate">${esc(t)}</div>`).join('');
+            renderQuickViewControls();
+            const modal = $('quickview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuickView() {
+            const modal = $('quickview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function renderQuickViewControls() {
+            const p = productById(qvProductId);
+            if (!p) return;
+            const q = TRK_DB.quote(p.basePrice, qvSelectedSize, qvSelectedFrame);
+            $('qv-price').textContent = zl(q.unitPrice);
+            $('qv-frame-name').textContent = frameName(qvSelectedFrame);
+            $('qv-frame-wrapper').className = `w-64 sm:w-72 transition-all duration-300 shadow-poster-light dark:shadow-poster-dark ${FRAME_STYLES[qvSelectedFrame].frameClass}`;
+            $('qv-sizes').innerHTML = settings().sizes.map(s => `
+                <button type="button" onclick="selectQvOption('size', '${s.id}')"
+                    class="py-2 px-2 rounded-xl border font-mono text-xs font-semibold transition-all ${qvSelectedSize === s.id
+                        ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
+                        : 'border-gallery-border dark:border-studio-border text-zinc-600 dark:text-zinc-300'}">
+                    <div>${esc(s.label)}</div>
+                    <div class="text-[10px] font-normal opacity-75">${zl(p.basePrice + s.addon)}</div>
+                </button>`).join('');
+            $('qv-frames').innerHTML = frameOptionsListHTML(qvSelectedSize, qvSelectedFrame, 'selectQvFrame');
+            $('qv-breakdown').innerHTML = `<div class="p-3 rounded-xl bg-gallery-elevated dark:bg-studio-elevated">${priceBreakdownHTML(q, qvSelectedSize, qvSelectedFrame)}</div>`;
+            $('qv-add-btn').textContent = `Dodaj do koszyka • ${zl(q.unitPrice)}`;
+            $('qv-add-btn').onclick = () => { addToCart(qvProductId, qvSelectedSize, qvSelectedFrame); closeQuickView(); openCart(); };
+        }
+
+        function selectQvOption(type, value) {
+            if (type === 'size') qvSelectedSize = value;
+            if (type === 'frame') qvSelectedFrame = value;
+            selFor(qvProductId)[type] = value;
+            renderProducts();
+            renderQuickViewControls();
+        }
+        const selectQvFrame = (id) => selectQvOption('frame', id);
+
+        // ---------- 7. KOSZYK ----------
+        function addToCartFromCard(productId) {
+            const sel = selFor(productId);
+            addToCart(productId, sel.size, sel.frame);
+        }
+
+        function addToCart(productId, size, frameOption, qty = 1, silent = false) {
+            const p = productById(productId);
+            if (!p) return;
+            const key = `${productId}-${size}-${frameOption}`;
+            const existing = cart.find(i => i.key === key);
+            if (existing) existing.qty += qty;
+            else cart.push({ key, productId, customDesign: null, size, frameOption, qty });
+            updateCartUI();
+            if (!silent) showToast(`Dodano „${p.title}” (${frameName(frameOption).toLowerCase()}) do koszyka`);
+        }
+
+        function changeItemQty(key, delta) {
+            const item = cart.find(i => i.key === key);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+            updateCartUI();
+        }
+
+        function removeCartItem(key) {
+            cart = cart.filter(i => i.key !== key);
+            updateCartUI();
+        }
+
+        /** Usuwa pozycje, których produkt został ukryty/usunięty w panelu admina. */
+        function pruneCart() {
+            const before = cart.length;
+            cart = cart.filter(i => i.productId === null || (productById(i.productId) && productById(i.productId).isActive));
+            if (cart.length !== before) showToast('Część plakatów w koszyku jest już niedostępna — usunięto je');
+        }
+
+        /** Pozycja koszyka -> pozycja zamówienia (ceny z aktualnego cennika). */
+        function cartLineItems() {
+            return cart.map(i => ({
+                ...TRK_DB.buildLineItem({ product: i.productId !== null ? productById(i.productId) : null, customDesign: i.customDesign, size: i.size, frameOption: i.frameOption, quantity: i.qty }),
+                key: i.key
+            }));
+        }
+
+        function lineThumb(item, w = 'w-14') {
+            const svg = item.customDesign ? posterFromDesign(item.customDesign) : (productById(item.productId) ? posterFromProduct(productById(item.productId)) : '');
+            return `<div class="${w} shrink-0 p-1 bg-gallery-elevated dark:bg-studio-elevated rounded-lg flex items-center justify-center">
+                <div class="w-full ${item.frameOption === 'black' ? 'p-0.5 bg-zinc-950' : item.frameOption === 'white' ? 'p-0.5 bg-white ring-1 ring-zinc-200' : ''}">${svg}</div></div>`;
+        }
+
+        function updateCartUI() {
+            pruneCart();
+            saveCart();
+            const lines = cartLineItems();
+            const t = TRK_DB.computeTotals(lines, discountCode, shippingMethod);
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            const threshold = settings().freeShippingThreshold;
+            const afterDiscount = t.subtotal - t.discountAmount;
+
+            $('cart-badge').textContent = totalQty;
+            $('drawer-count').textContent = `${totalQty} szt.`;
+            $('free-shipping-bar').style.width = `${Math.min(100, (afterDiscount / threshold) * 100)}%`;
+            $('free-shipping-text').innerHTML = afterDiscount >= threshold
+                ? 'Masz odblokowaną <strong class="text-emerald-500 font-semibold">DARMOWĄ DOSTAWĘ!</strong>'
+                : `Brakuje Ci <strong class="font-semibold">${zl(threshold - afterDiscount)}</strong> do darmowej dostawy.`;
+
+            const container = $('cart-items-view');
+            $('proceed-checkout-btn').disabled = cart.length === 0;
+            if (!cart.length) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-2">
+                        <p class="font-display text-lg font-bold">Twój koszyk jest pusty</p>
+                        <p class="text-xs text-zinc-500 max-w-[220px]">Dodaj plakat ulubionego albumu z katalogu lub stwórz własny w kreatorze.</p>
+                    </div>`;
+            } else {
+                container.innerHTML = lines.map(item => `
+                    <div class="flex gap-3.5 p-3 rounded-2xl bg-gallery-bg dark:bg-studio-bg border border-gallery-border dark:border-studio-border">
+                        ${lineThumb(item)}
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="font-display text-sm font-bold truncate">${esc(item.title)}</h4>
+                                <button onclick="removeCartItem('${item.key}')" aria-label="Usuń" class="text-zinc-400 hover:text-rose-500 text-xs">✕</button>
+                            </div>
+                            <p class="font-mono text-[10px] text-zinc-500 truncate">${esc(item.artist)}</p>
+                            <p class="font-mono text-[11px] text-zinc-600 dark:text-zinc-400 mt-1">
+                                ${esc(sizeById(item.size).label)} • plakat ${zl(item.posterUnitPrice)}
+                                ${item.frameOption !== 'none' ? `<br><span class="text-emerald-600 dark:text-emerald-400">+ ${frameName(item.frameOption).toLowerCase()} ${zl(item.frameAddonPrice)}</span>` : '<br><span class="text-zinc-400">bez ramy</span>'}
+                            </p>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="inline-flex items-center rounded-lg border border-gallery-border dark:border-studio-border font-mono text-xs">
+                                    <button onclick="changeItemQty('${item.key}', -1)" aria-label="Mniej" class="w-6 h-6 flex items-center justify-center hover:bg-gallery-elevated dark:hover:bg-studio-elevated">−</button>
+                                    <span class="px-2 font-bold">${item.quantity}</span>
+                                    <button onclick="changeItemQty('${item.key}', 1)" aria-label="Więcej" class="w-6 h-6 flex items-center justify-center hover:bg-gallery-elevated dark:hover:bg-studio-elevated">+</button>
+                                </div>
+                                <span class="font-display text-sm font-bold">${zl(item.lineTotal)}</span>
+                            </div>
+                        </div>
+                    </div>`).join('');
+            }
+
+            $('cart-posters').textContent = zl(t.postersAmount);
+            $('cart-frames-row').classList.toggle('hidden', !t.framesAmount);
+            $('cart-frames-row').classList.toggle('flex', !!t.framesAmount);
+            $('cart-frames').textContent = zl(t.framesAmount);
+            const disc = TRK_DB.findDiscount(discountCode);
+            const showDisc = disc && t.discountAmount > 0;
+            $('cart-discount-row').classList.toggle('hidden', !showDisc);
+            $('cart-discount-row').classList.toggle('flex', !!showDisc);
+            if (disc) {
+                $('cart-discount-label').textContent = `Rabat ${disc.code} (${disc.type === 'percent' ? '-' + disc.value + '%' : '-' + zl(disc.value)})`;
+                $('cart-discount').textContent = `-${zl(t.discountAmount)}`;
+            }
+            const method = settings().shippingMethods.find(m => m.id === shippingMethod) || settings().shippingMethods[0];
+            $('cart-shipping-label').textContent = `Dostawa (${method.label})`;
+            $('cart-shipping').textContent = t.subtotal === 0 ? '0 zł' : t.shippingCost === 0 ? 'GRATIS' : zl(t.shippingCost);
+            $('cart-total').textContent = zl(t.totalAmount);
+        }
+
+        const cartDrawer = $('cart-drawer'), cartBackdrop = $('cart-backdrop'), cartPanel = $('cart-panel');
+        $('cart-open-btn').addEventListener('click', openCart);
+
+        function openCart() {
+            cartDrawer.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => { cartBackdrop.classList.remove('opacity-0'); cartPanel.classList.remove('translate-x-full'); }, 10);
+        }
+
+        function closeCart() {
+            cartBackdrop.classList.add('opacity-0');
+            cartPanel.classList.add('translate-x-full');
+            setTimeout(() => { cartDrawer.classList.add('hidden'); document.body.style.overflow = ''; }, 300);
+        }
+
+        // ---------- 8. CHECKOUT ----------
+        function showCheckoutView() {
+            if (!cart.length) return;
+            $('cart-items-view').classList.add('hidden');
+            $('checkout-form-view').classList.remove('hidden');
+            $('proceed-checkout-btn').classList.add('hidden');
+            $('submit-order-btn').classList.remove('hidden');
+            $('co-error').classList.add('hidden');
+            renderShippingMethods();
+            renderCheckoutAccount();
+            prefillCheckout(sessionCustomer());
+        }
+
+        function showCartView() {
+            $('checkout-form-view').classList.add('hidden');
+            $('order-success-view').classList.add('hidden');
+            $('order-success-view').classList.remove('flex');
+            $('cart-items-view').classList.remove('hidden');
+            $('cart-footer').classList.remove('hidden');
+            $('proceed-checkout-btn').classList.remove('hidden');
+            $('submit-order-btn').classList.add('hidden');
+        }
+
+        function renderShippingMethods() {
+            $('co-shipping-methods').innerHTML = settings().shippingMethods.map(m => `
+                <label class="cursor-pointer p-3 rounded-xl border bg-gallery-bg dark:bg-studio-bg flex items-start gap-2 text-xs font-medium ${shippingMethod === m.id ? 'border-emerald-500' : 'border-gallery-border dark:border-studio-border'}">
+                    <input type="radio" name="delivery_method" value="${m.id}" ${shippingMethod === m.id ? 'checked' : ''} onchange="setShippingMethod('${m.id}')" class="accent-emerald-500 mt-0.5">
+                    <span>${esc(m.label)}<span class="block font-mono text-[10px] text-zinc-500 font-normal">${zl(m.cost)} · gratis od ${zl(settings().freeShippingThreshold)}</span></span>
+                </label>`).join('');
+            toggleDeliveryFields();
+        }
+
+        function setShippingMethod(id) {
+            shippingMethod = id;
+            renderShippingMethods();
+            renderSavedAddresses();
+            updateCartUI();
+        }
+
+        function toggleDeliveryFields() {
+            $('paczkomat-field').classList.toggle('hidden', shippingMethod !== 'paczkomat');
+            $('kurier-field').classList.toggle('hidden', shippingMethod !== 'kurier');
+        }
+
+        function renderCheckoutAccount() {
+            const c = sessionCustomer();
+            $('checkout-account-banner').innerHTML = c
+                ? `<div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs flex items-center justify-between gap-2">
+                        <span>Zalogowano jako <b>${esc(c.firstName)} ${esc(c.lastName)}</b> — dane uzupełnione z konta.</span>
+                        <button type="button" onclick="logout(); showCheckoutView()" class="font-mono text-[11px] underline text-zinc-500">Wyloguj</button>
+                   </div>`
+                : `<div class="p-3 rounded-xl bg-gallery-elevated dark:bg-studio-elevated text-xs flex items-center justify-between gap-2">
+                        <span>Kupujesz jako gość. Masz już konto?</span>
+                        <button type="button" onclick="openAccount()" class="font-semibold underline">Zaloguj się (demo)</button>
+                   </div>`;
+            renderSavedAddresses();
+        }
+
+        function renderSavedAddresses() {
+            const c = sessionCustomer();
+            const list = c ? c.addresses.filter(a => a.type === shippingMethod) : [];
+            $('co-saved-addresses').classList.toggle('hidden', !list.length);
+            $('co-saved-list').innerHTML = list.map(a => `
+                <button type="button" onclick="useSavedAddress('${a.id}')" class="px-3 py-1.5 rounded-full border border-gallery-border dark:border-studio-border text-[11px] font-mono hover:border-emerald-500">
+                    ${a.type === 'paczkomat' ? '📦 ' + esc(a.paczkomatId) : '🏠 ' + esc(a.street) + ', ' + esc(a.city)}
+                </button>`).join('');
+        }
+
+        function useSavedAddress(id) {
+            const c = sessionCustomer();
+            const a = c && c.addresses.find(x => x.id === id);
+            if (!a) return;
+            if (a.type === 'paczkomat') $('paczkomat-input').value = a.paczkomatId;
+            else { $('kurier-street').value = a.street; $('kurier-zip').value = a.zip; $('kurier-city').value = a.city; }
+            showToast('Wstawiono zapisany adres');
+        }
+
+        function prefillCheckout(c, force = false) {
+            if (!c) return;
+            const set = (id, v) => { if (force || !$(id).value) $(id).value = v || ''; };
+            set('co-first', c.firstName);
+            set('co-last', c.lastName);
+            set('co-email', c.email);
+            set('co-phone', c.phone);
+            const a = c.defaultAddress || {};
+            set('paczkomat-input', a.paczkomatId);
+            set('kurier-street', a.street);
+            set('kurier-zip', a.zip);
+            set('kurier-city', a.city);
+            $('co-marketing').checked = !!c.marketingConsent;
+        }
+
+        // Rozpoznanie istniejącego klienta po e-mailu (dopasowanie rekordu w `customers`)
+        $('co-email').addEventListener('change', () => {
+            const hint = $('co-email-hint');
+            const c = TRK_DB.findCustomerByEmail($('co-email').value);
+            if (c && c.id !== sessionCustomerId) {
+                hint.innerHTML = `✓ Ten e-mail ma konto w sklepie. <button type="button" class="underline" onclick="login('${esc(c.email)}', true)">Zaloguj i uzupełnij dane</button>`;
+                hint.classList.remove('hidden');
+            } else hint.classList.add('hidden');
+        });
+
+        function applyPromoCode() {
+            const code = $('promo-code-input').value.trim().toUpperCase();
+            const msg = $('promo-msg');
+            const d = TRK_DB.findDiscount(code);
+            msg.classList.remove('hidden');
+            if (d) {
+                discountCode = d.code;
+                msg.textContent = `✓ Kod ${d.code} aktywny: ${d.description || ''}`;
+                msg.className = 'text-xs mt-1 text-emerald-500 font-mono font-semibold';
+            } else {
+                discountCode = '';
+                msg.textContent = 'Nieprawidłowy lub nieaktywny kod.';
+                msg.className = 'text-xs mt-1 text-rose-500 font-mono';
+            }
+            updateCartUI();
+        }
+
+        $('order-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const v = (id) => $(id).value.trim();
+            const err = (m) => { $('co-error').textContent = m; $('co-error').classList.remove('hidden'); };
+            const email = v('co-email');
+            if (!v('co-first') || !v('co-last')) return err('Podaj imię i nazwisko.');
+            if (!/^\S+@\S+\.\S+$/.test(email)) return err('Podaj poprawny adres e-mail.');
+            if (v('co-phone').replace(/\D/g, '').length < 9) return err('Podaj numer telefonu (min. 9 cyfr).');
+            let address;
+            if (shippingMethod === 'paczkomat') {
+                if (!/^[A-Z]{3}\d{2,4}[A-Z]?$/i.test(v('paczkomat-input'))) return err('Podaj kod Paczkomatu, np. WAW128M.');
+                address = { type: 'paczkomat', paczkomatId: v('paczkomat-input').toUpperCase(), city: (sessionCustomer() || { defaultAddress: {} }).defaultAddress.city || '' };
+            } else {
+                if (!v('kurier-street') || !v('kurier-city')) return err('Podaj ulicę i miasto.');
+                if (!/^\d{2}-\d{3}$/.test(v('kurier-zip'))) return err('Kod pocztowy w formacie 00-000.');
+                address = { type: 'kurier', street: v('kurier-street'), zip: v('kurier-zip'), city: v('kurier-city') };
+            }
+
+            try {
+                const { order, customer, isNewCustomer } = TRK_DB.placeOrder({
+                    customer: { firstName: v('co-first'), lastName: v('co-last'), email, phone: v('co-phone') },
+                    address,
+                    shippingMethod,
+                    discountCode,
+                    saveAddress: $('co-save-address').checked,
+                    marketingConsent: $('co-marketing').checked,
+                    cartLines: cart.map(i => ({ productId: i.productId, customDesign: i.customDesign, size: i.size, frameOption: i.frameOption, quantity: i.qty }))
+                });
+                const paidOnline = document.querySelector('input[name="payment_method"]:checked').value === 'online';
+                if (paidOnline) TRK_DB.markPaid(order.id);
+                login(customer.email, false, true);
+                showOrderSuccess(TRK_DB.get('orders', order.id), isNewCustomer, paidOnline);
+                cart = [];
+                discountCode = '';
+                $('promo-code-input').value = '';
+                $('promo-msg').classList.add('hidden');
+                updateCartUI();
+            } catch (ex) {
+                err(ex.message || 'Nie udało się złożyć zamówienia.');
+            }
+        });
+
+        function orderSummaryHTML(o) {
+            const split = TRK_DB.orderSplit(o);
+            return o.items.map(i => `
+                <div class="flex gap-3 items-start">
+                    ${lineThumb(i, 'w-10')}
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between gap-2"><b class="truncate">${esc(i.title)} ×${i.quantity}</b><b>${zl(i.lineTotal)}</b></div>
+                        <div class="text-zinc-500">${esc(sizeById(i.size).label)} · plakat ${zl(i.posterUnitPrice)}${i.frameOption !== 'none' ? ` + ${frameName(i.frameOption).toLowerCase()} ${zl(i.frameAddonPrice)}` : ' · bez ramy'}</div>
+                    </div>
+                </div>`).join('') + `
+                <div class="pt-2 border-t border-gallery-border dark:border-studio-border space-y-1">
+                    <div class="flex justify-between text-zinc-500"><span>Plakaty</span><span>${zl(split.posters)}</span></div>
+                    ${split.frames ? `<div class="flex justify-between text-zinc-500"><span>Dopłaty za ramy</span><span>${zl(split.frames)}</span></div>` : ''}
+                    ${o.discountAmount ? `<div class="flex justify-between text-emerald-500"><span>Rabat ${esc(o.discountCode)}</span><span>-${zl(o.discountAmount)}</span></div>` : ''}
+                    <div class="flex justify-between text-zinc-500"><span>Dostawa</span><span>${o.shippingCost ? zl(o.shippingCost) : 'GRATIS'}</span></div>
+                    <div class="flex justify-between text-sm font-bold text-zinc-900 dark:text-white pt-1"><span>RAZEM</span><span>${zl(o.totalAmount)}</span></div>
+                </div>`;
+        }
+
+        function showOrderSuccess(o, isNewCustomer, paid) {
+            $('order-number').textContent = `#${o.orderNumber}`;
+            $('order-success-text').textContent = `${paid ? 'Płatność potwierdzona.' : 'Czekamy na przelew — dane wysłaliśmy e-mailem.'} ${isNewCustomer ? 'Założyliśmy Ci konto — znajdziesz je pod adresem ' + o.shippingAddress.email + '.' : 'Zamówienie dodano do historii Twojego konta.'}`;
+            $('order-summary').innerHTML = orderSummaryHTML(o);
+            $('checkout-form-view').classList.add('hidden');
+            $('cart-footer').classList.add('hidden');
+            $('order-success-view').classList.remove('hidden');
+            $('order-success-view').classList.add('flex');
+        }
+
+        function resetAfterOrder() {
+            showCartView();
+            closeCart();
+        }
+
+        // ---------- 9. KONTO KLIENTA ----------
+        let accountTab = 'orders';
+
+        function login(email, prefill = false, silent = false) {
+            const c = TRK_DB.findCustomerByEmail(email);
+            if (!c) { showToast('Nie znaleziono konta dla tego e-maila'); return false; }
+            sessionCustomerId = c.id;
+            store.set(SESSION_KEY, c.id);
+            renderAccountButton();
+            if (prefill) { prefillCheckout(c, true); renderCheckoutAccount(); $('co-email-hint').classList.add('hidden'); }
+            if (!silent) showToast(`Witaj, ${c.firstName}!`);
+            return true;
+        }
+
+        function logout() {
+            sessionCustomerId = null;
+            store.del(SESSION_KEY);
+            renderAccountButton();
+            renderAccount();
+            showToast('Wylogowano');
+        }
+
+        function renderAccountButton() {
+            const c = sessionCustomer();
+            $('account-btn-label').textContent = c ? c.firstName : 'Zaloguj';
+            $('account-btn-dot').classList.toggle('hidden', !c);
+        }
+
+        function openAccount(tab) {
+            if (tab) accountTab = tab;
+            renderAccount();
+            $('account-drawer').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeAccount() {
+            $('account-drawer').classList.add('hidden');
+            if ($('cart-drawer').classList.contains('hidden')) document.body.style.overflow = '';
+        }
+        function setAccountTab(t) { accountTab = t; renderAccount(); }
+
+        const STATUS_BADGE = {
+            'Nowe': 'bg-sky-500/15 text-sky-600 dark:text-sky-400', 'W druku': 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+            'Wysłane': 'bg-violet-500/15 text-violet-600 dark:text-violet-400', 'Dostarczone': 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
+            'Anulowane': 'bg-rose-500/15 text-rose-600 dark:text-rose-400', 'Oczekuje': 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+            'Opłacone': 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', 'Zwrot': 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+        };
+        const badge = (s) => `<span class="inline-block px-2 py-0.5 rounded-full font-mono text-[10px] font-bold ${STATUS_BADGE[s] || ''}">${esc(s)}</span>`;
+
+        /** Pasek postępu realizacji: Nowe → W druku → Wysłane → Dostarczone */
+        function orderProgressHTML(o) {
+            if (o.orderStatus === 'Anulowane') {
+                return `<div class="p-3 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-mono">Zamówienie anulowane${o.paymentStatus === 'Zwrot' ? ' · środki zwrócone' : ''}.</div>`;
+            }
+            const steps = [['Nowe', 'Przyjęte'], ['W druku', 'W druku'], ['Wysłane', 'Wysłane'], ['Dostarczone', 'Dostarczone']];
+            const idx = steps.findIndex(s => s[0] === o.orderStatus);
+            const when = (s) => { const h = o.statusHistory.filter(x => x.field === 'orderStatus' && x.value === s).pop(); return h ? fmtDateTime(h.at) : ''; };
+            return `<ol class="grid grid-cols-4 gap-1">${steps.map(([s, label], i) => `
+                <li class="space-y-1.5">
+                    <div class="h-1.5 rounded-full ${i <= idx ? 'bg-emerald-500' : 'bg-zinc-200 dark:bg-zinc-800'}"></div>
+                    <div class="font-mono text-[10px] ${i <= idx ? 'text-zinc-900 dark:text-zinc-100 font-semibold' : 'text-zinc-400'}">${i === idx ? '● ' : ''}${label}</div>
+                    <div class="font-mono text-[9.5px] text-zinc-500">${i <= idx ? when(s) : ''}</div>
+                </li>`).join('')}</ol>`;
+        }
+
+        function renderAccount() {
+            const c = sessionCustomer();
+            const body = $('account-body');
+            const tabs = $('account-tabs');
+            if (!c) {
+                $('account-title').textContent = 'Szybkie logowanie';
+                tabs.classList.add('hidden');
+                const demo = TRK_DB.all('customers').slice(0, 6);
+                body.innerHTML = `
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Wersja demo logowania — wpisz e-mail, którego użyłeś przy zamówieniu. Zobaczysz historię zamówień, zapisane adresy i paczkomaty, a dane uzupełnią się same przy kolejnym zakupie.</p>
+                    <form onsubmit="event.preventDefault(); if (login($('login-email').value)) renderAccount();" class="mt-5 flex gap-2">
+                        <input id="login-email" type="email" required placeholder="twoj@email.pl" class="co-input flex-1">
+                        <button class="px-5 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-bold">Zaloguj</button>
+                    </form>
+                    <div class="mt-6">
+                        <span class="font-mono text-[11px] uppercase text-zinc-500">Konta demo z bazy:</span>
+                        <div class="mt-2 flex flex-wrap gap-1.5">${demo.map(d => `
+                            <button onclick="login('${esc(d.email)}'); renderAccount()" class="px-3 py-1.5 rounded-full border border-gallery-border dark:border-studio-border text-[11px] font-mono hover:border-emerald-500">${esc(d.email)}</button>`).join('')}
+                        </div>
+                    </div>
+                    <div class="mt-8 p-4 rounded-2xl bg-gallery-elevated dark:bg-studio-elevated text-xs">
+                        Bez konta? <a href="#sledzenie" onclick="closeAccount()" class="font-semibold underline">Śledź zamówienie jako gość →</a>
+                    </div>`;
+                return;
+            }
+            $('account-title').textContent = `${c.firstName} ${c.lastName}`;
+            const orders = TRK_DB.all('orders').filter(o => o.customerId === c.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+            tabs.classList.remove('hidden');
+            tabs.innerHTML = [['orders', `Moje zamówienia (${orders.length})`], ['addresses', `Adresy (${c.addresses.length})`], ['profile', 'Dane']].map(([id, l]) => `
+                <button onclick="setAccountTab('${id}')" class="px-3.5 py-2 rounded-full text-xs font-semibold ${accountTab === id ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950' : 'bg-gallery-elevated dark:bg-studio-elevated text-zinc-600 dark:text-zinc-300'}">${l}</button>`).join('');
+
+            if (accountTab === 'orders') {
+                body.innerHTML = orders.length ? orders.map(o => `
+                    <article class="mb-4 p-4 rounded-2xl border border-gallery-border dark:border-studio-border bg-gallery-bg dark:bg-studio-bg space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="font-mono text-sm font-bold">${esc(o.orderNumber)}</div>
+                                <div class="font-mono text-[11px] text-zinc-500">${fmtDate(o.createdAt)} · ${o.shippingMethod === 'paczkomat' ? 'Paczkomat ' + esc((o.shippingAddress || {}).paczkomatId || '') : 'Kurier'}</div>
+                            </div>
+                            <div class="text-right space-x-1">${badge(o.orderStatus)}${badge(o.paymentStatus)}</div>
+                        </div>
+                        ${orderProgressHTML(o)}
+                        ${o.trackingNumber ? `<div class="font-mono text-[11px] p-2 rounded-lg bg-violet-500/10">List przewozowy: <b>${esc(o.trackingNumber)}</b></div>` : ''}
+                        <div class="space-y-2 text-xs font-mono">${o.items.map(i => `
+                            <div class="flex gap-2.5 items-center">${lineThumb(i, 'w-9')}
+                                <div class="flex-1 min-w-0"><div class="truncate font-semibold">${esc(i.title)} ×${i.quantity}</div>
+                                <div class="text-zinc-500 text-[10.5px]">${esc(sizeById(i.size).label)} · ${i.frameOption === 'none' ? 'sam plakat' : 'plakat ' + zl(i.posterUnitPrice) + ' + ' + frameName(i.frameOption).toLowerCase() + ' ' + zl(i.frameAddonPrice)}</div></div>
+                                <b>${zl(i.lineTotal)}</b></div>`).join('')}
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-gallery-border dark:border-studio-border">
+                            <span class="font-display font-bold">${zl(o.totalAmount)}</span>
+                            <button onclick="reorder('${o.id}')" class="px-4 py-2 rounded-full bg-emerald-500 text-zinc-950 text-xs font-bold hover:bg-emerald-400">↻ Zamów ponownie</button>
+                        </div>
+                    </article>`).join('')
+                    : '<p class="text-sm text-zinc-500">Nie masz jeszcze zamówień.</p>';
+            } else if (accountTab === 'addresses') {
+                const d = c.defaultAddress || {};
+                body.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono mb-4">
+                        <div class="uppercase text-[10px] text-emerald-600 dark:text-emerald-400 font-bold mb-1">Adres domyślny</div>
+                        ${esc(d.street || '—')}, ${esc(d.zip || '')} ${esc(d.city || '')}<br>Paczkomat: ${esc(d.paczkomatId || '—')}
+                    </div>
+                    <div class="space-y-2">${c.addresses.map(a => `
+                        <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-gallery-border dark:border-studio-border text-xs">
+                            <div><b>${a.type === 'paczkomat' ? '📦' : '🏠'} ${esc(a.label || '')}</b><div class="font-mono text-zinc-500">${a.type === 'paczkomat' ? esc(a.paczkomatId) : esc(a.street) + ', ' + esc(a.zip) + ' ' + esc(a.city)}</div></div>
+                            <div class="flex gap-1.5 shrink-0">
+                                <button onclick="setDefaultAddress('${a.id}')" class="px-2.5 py-1.5 rounded-lg border border-gallery-border dark:border-studio-border font-mono text-[10px] hover:border-emerald-500">Domyślny</button>
+                                <button onclick="deleteAddress('${a.id}')" aria-label="Usuń adres" class="px-2.5 py-1.5 rounded-lg border border-gallery-border dark:border-studio-border text-rose-500 font-mono text-[10px]">Usuń</button>
+                            </div>
+                        </div>`).join('') || '<p class="text-xs text-zinc-500">Brak zapisanych adresów.</p>'}
+                    </div>
+                    <form onsubmit="event.preventDefault(); addAddress()" class="mt-5 p-4 rounded-2xl bg-gallery-elevated dark:bg-studio-elevated space-y-2">
+                        <div class="font-mono text-[11px] uppercase text-zinc-500">Dodaj adres / paczkomat</div>
+                        <select id="na-type" onchange="$('na-k').classList.toggle('hidden', this.value!=='kurier'); $('na-p').classList.toggle('hidden', this.value!=='paczkomat')" class="co-input"><option value="paczkomat">Paczkomat InPost</option><option value="kurier">Adres dla kuriera</option></select>
+                        <input id="na-label" placeholder="Etykieta, np. Praca" class="co-input">
+                        <input id="na-p" placeholder="Kod paczkomatu, np. WAW128M" class="co-input font-mono uppercase">
+                        <div id="na-k" class="hidden space-y-2"><input id="na-street" placeholder="Ulica i numer" class="co-input"><div class="grid grid-cols-2 gap-2"><input id="na-zip" placeholder="00-000" class="co-input font-mono"><input id="na-city" placeholder="Miasto" class="co-input"></div></div>
+                        <button class="px-4 py-2 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-bold">Zapisz adres</button>
+                    </form>`;
+            } else {
+                body.innerHTML = `
+                    <form onsubmit="event.preventDefault(); saveProfile()" class="space-y-2.5">
+                        <div class="grid grid-cols-2 gap-2"><input id="pf-first" value="${esc(c.firstName)}" placeholder="Imię" class="co-input"><input id="pf-last" value="${esc(c.lastName)}" placeholder="Nazwisko" class="co-input"></div>
+                        <input value="${esc(c.email)}" disabled class="co-input opacity-60" title="E-mail jest identyfikatorem konta">
+                        <input id="pf-phone" value="${esc(c.phone)}" placeholder="Telefon" class="co-input">
+                        <label class="flex items-center gap-2 text-xs"><input id="pf-consent" type="checkbox" ${c.marketingConsent ? 'checked' : ''} class="accent-emerald-500"> Zgoda na newsletter o nowych dropach</label>
+                        <button class="px-4 py-2 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 text-xs font-bold">Zapisz dane</button>
+                    </form>
+                    <div class="mt-6 pt-5 border-t border-gallery-border dark:border-studio-border flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-zinc-500">Klient od ${fmtDate(c.createdAt)}</span>
+                        <button onclick="logout()" class="px-4 py-2 rounded-xl border border-gallery-border dark:border-studio-border text-xs font-semibold">Wyloguj</button>
+                    </div>`;
+            }
+        }
+
+        function addAddress() {
+            const type = $('na-type').value;
+            const a = type === 'paczkomat'
+                ? { type, label: $('na-label').value.trim() || 'Paczkomat', paczkomatId: $('na-p').value.trim().toUpperCase(), street: '', zip: '', city: '' }
+                : { type, label: $('na-label').value.trim() || 'Adres', street: $('na-street').value.trim(), zip: $('na-zip').value.trim(), city: $('na-city').value.trim(), paczkomatId: '' };
+            if (type === 'paczkomat' ? !a.paczkomatId : !(a.street && a.city)) return showToast('Uzupełnij adres');
+            TRK_DB.saveCustomerAddress(sessionCustomerId, a);
+            showToast('Zapisano adres');
+        }
+        function setDefaultAddress(id) {
+            const c = sessionCustomer();
+            const a = c.addresses.find(x => x.id === id);
+            if (a) { TRK_DB.saveCustomerAddress(c.id, a, true); showToast('Ustawiono adres domyślny'); }
+        }
+        function deleteAddress(id) { TRK_DB.removeCustomerAddress(sessionCustomerId, id); }
+        function saveProfile() {
+            TRK_DB.updateCustomer(sessionCustomerId, {
+                firstName: $('pf-first').value.trim(), lastName: $('pf-last').value.trim(),
+                phone: $('pf-phone').value.trim(), marketingConsent: $('pf-consent').checked
+            });
+            showToast('Zapisano dane konta');
+        }
+
+        /** Re-order: dodaje pozycje ponownie do koszyka wg aktualnego cennika. */
+        function reorder(orderId) {
+            const o = TRK_DB.get('orders', orderId);
+            if (!o) return;
+            let added = 0, skipped = 0;
+            o.items.forEach(i => {
+                if (i.productId !== null) {
+                    const p = productById(i.productId);
+                    if (!p || !p.isActive) { skipped++; return; }
+                    addToCart(i.productId, i.size, i.frameOption, i.quantity, true);
+                } else {
+                    cart.push({ key: `custom-${Date.now()}-${added}`, productId: null, customDesign: JSON.parse(JSON.stringify(i.customDesign)), size: i.size, frameOption: i.frameOption, qty: i.quantity });
+                }
+                added++;
+            });
+            updateCartUI();
+            closeAccount();
+            openCart();
+            showToast(`Dodano ${added} poz. do koszyka${skipped ? ` · ${skipped} niedostępne` : ''} (ceny wg aktualnego cennika)`);
+        }
+
+        // ---------- 10. ŚLEDZENIE ZAMÓWIENIA (GOŚĆ) ----------
+        $('track-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const o = TRK_DB.findOrderForGuest($('track-number').value, $('track-email').value);
+            const box = $('track-result');
+            if (!o) {
+                box.className = 'rounded-3xl border border-rose-500/40 bg-rose-500/5 p-8 text-center text-sm text-rose-600 dark:text-rose-400 min-h-[240px] flex items-center justify-center';
+                box.textContent = 'Nie znaleźliśmy zamówienia o tym numerze dla podanego adresu e-mail. Sprawdź dane z maila potwierdzającego.';
+                return;
+            }
+            box.className = 'rounded-3xl border border-gallery-border dark:border-studio-border bg-white dark:bg-studio-card p-6 sm:p-8 space-y-5';
+            box.innerHTML = `
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <span class="font-mono text-[11px] uppercase text-zinc-500">Zamówienie</span>
+                        <div class="font-display text-2xl font-bold">${esc(o.orderNumber)}</div>
+                        <div class="font-mono text-[11px] text-zinc-500">złożone ${fmtDateTime(o.createdAt)}</div>
+                    </div>
+                    <div class="space-x-1">${badge(o.orderStatus)}${badge(o.paymentStatus)}</div>
+                </div>
+                ${orderProgressHTML(o)}
+                ${o.trackingNumber ? `<div class="p-3 rounded-xl bg-violet-500/10 font-mono text-xs">List przewozowy: <b>${esc(o.trackingNumber)}</b> · ${o.shippingMethod === 'paczkomat' ? 'InPost' : 'Kurier'}</div>` : ''}
+                <div class="text-xs font-mono space-y-2.5">${orderSummaryHTML(o)}</div>
+                <details class="text-xs font-mono">
+                    <summary class="cursor-pointer text-zinc-500">Historia zmian statusu (${o.statusHistory.length})</summary>
+                    <ul class="mt-2 space-y-1">${o.statusHistory.slice().reverse().map(h => `<li>${fmtDateTime(h.at)} — ${h.field === 'paymentStatus' ? 'płatność' : 'realizacja'}: <b>${esc(h.value)}</b></li>`).join('')}</ul>
+                </details>`;
+        });
+
+        function fillTrackDemo() {
+            const o = TRK_DB.all('orders').filter(x => x.orderStatus === 'Wysłane').pop() || TRK_DB.all('orders')[0];
+            const c = o && TRK_DB.get('customers', o.customerId);
+            if (!c) return;
+            $('track-number').value = o.orderNumber;
+            $('track-email').value = c.email;
+        }
+
+        // ---------- 11. TOAST ----------
+        let toastTimeout;
+        function showToast(message) {
+            const toast = $('toast');
+            $('toast-message').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2800);
+        }
+
+        // ---------- 12. START + SYNCHRONIZACJA Z BAZĄ ----------
+        function renderAll() {
+            renderHeroPosters();
+            renderCategories();
+            renderProducts();
+            renderCustomOptions();
+            renderCustomPreview();
+            updateCartUI();
+            renderAccountButton();
+            if (!$('account-drawer').classList.contains('hidden')) renderAccount();
+            if ($('quickview-modal').classList.contains('flex')) {
+                const p = productById(qvProductId);
+                if (p && p.isActive) renderQuickViewControls(); else closeQuickView();
+            }
+        }
+
+        // Każda zmiana w Store (także z panelu admina w innej karcie) odświeża sklep
+        TRK_DB.subscribe(() => renderAll());
+        if (sessionCustomerId && !sessionCustomer()) { sessionCustomerId = null; store.del(SESSION_KEY); }
+        if (!settings().shippingMethods.some(m => m.id === shippingMethod)) shippingMethod = settings().shippingMethods[0].id;
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeQuickView(); closeAccount(); } });
+
+        initCustomCreator();
+        renderAll();
+    </script>
+</body>
+</html>
