@@ -44,7 +44,8 @@ Przy pierwszym uruchomieniu baza zasila się danymi startowymi: 8 plakatów, 6 k
 │   └── admin.js      # Logika panelu admina
 ├── schema.sql        # Schemat PostgreSQL / Supabase
 ├── build.sh          # Składa js/db.js z db.src.js i schema.sql
-└── serve.ps1         # Lokalny serwer statyczny (PowerShell)
+├── serve.ps1         # Lokalny serwer statyczny (PowerShell)
+└── tests/            # Testy jednostkowe i E2E (tests/index.html)
 ```
 
 > Edytuj `js/db.src.js` lub `schema.sql`, a następnie uruchom `bash build.sh`, aby odświeżyć `js/db.js`.
@@ -103,6 +104,20 @@ Statusy:
 - Płatność „BLIK / szybki przelew” jest symulowana — zamówienie od razu otrzymuje status `Opłacone`.
 
 Ścieżka powrotu do danych startowych: panel admina → **Baza danych** → **Reset do danych fabrycznych**.
+
+## Testy
+
+Testy działają w przeglądarce, bez Node i bez instalowania zależności:
+
+- lokalnie: uruchom `serve.ps1` i otwórz <http://localhost:8080/tests/index.html>
+- na GitHub Pages: `https://<login>.github.io/<repo>/tests/index.html`
+
+Zestaw obejmuje 84 testy:
+
+- **jednostkowe** (`tests/unit.test.js`): dane startowe, cennik (plakat + rama jako dodatek, tryb stały i zależny od formatu), rabaty i darmowa dostawa, składanie zamówień i dopasowanie klienta po e-mailu, statusy i historia, LTV, eksport/import z walidacją, CSV, `seed.sql`, zgodność osadzonego schematu z `schema.sql`, escapowanie w generatorze plakatów;
+- **E2E** (`tests/e2e.test.js`): sklep i panel ładowane w ukrytych ramkach — katalog i wybór oprawy, Quick View, kreator, koszyk, checkout (paczkomat i kurier), konto klienta, re-order, śledzenie zamówienia, wszystkie zakładki panelu, zmiana statusów, list przewozowy, cennik, edytor produktu, CRM, import i reset bazy.
+
+Przed testami runner zapisuje dane z `localStorage` i przywraca je po zakończeniu, więc testy nie nadpisują Twojej bazy. Wynik jest też dostępny programowo w `window.__TEST_RESULTS__`.
 
 ## Technologie
 
