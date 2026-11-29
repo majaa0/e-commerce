@@ -1,1 +1,0 @@
-Set-Content .gitignore ".claude/settings.local.json`n*.backup.html" -Encoding utf8
